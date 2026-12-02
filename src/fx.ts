@@ -101,3 +101,42 @@ export function pop() {
 export function vibrate(ms = 12) {
   try { navigator.vibrate?.(ms); } catch { /* not supported */ }
 }
+
+/** Shared audio context for music and sound effects. */
+export const audio = () => ctx();
+
+export function fireworks(ms = 3500) {
+  if (reduced()) return;
+  const end = Date.now() + ms;
+  const colors = ["#ffd166", "#ff5d8f", "#f29d38", "#8fd3ff", "#ffffff", "#c2185b"];
+  const iv = setInterval(() => {
+    if (Date.now() > end) { clearInterval(iv); return; }
+    confetti({
+      particleCount: 70, spread: 360, startVelocity: 30, ticks: 95, gravity: 0.75, decay: 0.92, scalar: 1.1,
+      origin: { x: 0.1 + Math.random() * 0.8, y: 0.12 + Math.random() * 0.35 }, colors, shapes: ["star", "circle"], zIndex: 80,
+    });
+  }, 300);
+}
+
+/** Soft temple-bell chime. */
+export function chime() {
+  const a = ctx(), t = a.currentTime;
+  [880, 1320, 1760].forEach((f, i) => {
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t + i * 0.04);
+    g.gain.exponentialRampToValueAtTime(0.16 / (i + 1), t + i * 0.04 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+    o.connect(g).connect(a.destination); o.start(t + i * 0.04); o.stop(t + 1.9);
+  });
+}
+
+/** Camera shutter click. */
+export function shutter() {
+  const a = ctx(), t = a.currentTime, len = 0.09;
+  const buf = a.createBuffer(1, Math.floor(a.sampleRate * len), a.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 2;
+  const n = a.createBufferSource(), hp = a.createBiquadFilter(), g = a.createGain();
+  hp.type = "highpass"; hp.frequency.value = 1800; g.gain.value = 0.5;
+  n.buffer = buf; n.connect(hp).connect(g).connect(a.destination); n.start(t);
+}

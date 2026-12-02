@@ -1,9 +1,10 @@
-import { motion, useScroll, useSpring, AnimatePresence } from "motion/react";
+import { motion, useScroll, useSpring, useTransform, AnimatePresence } from "motion/react";
 import { useEffect, useState } from "react";
 import { LANGS } from "../content";
 import { useI18n } from "../i18n";
 import { shower } from "../fx";
-import { art } from "./Icons";
+import { Horse, art } from "./Icons";
+import { musicWanted, startMusic } from "../music";
 import { Magnetic } from "./Extras";
 
 export function LangSwitch({ id, light = false }: { id: string; light?: boolean }) {
@@ -32,6 +33,7 @@ export function Gate({ onOpen }: { onOpen: () => void }) {
   const open = () => {
     setOpening(true);
     shower(2600);
+    if (musicWanted()) startMusic();
     setTimeout(onOpen, 1500);
   };
   return (
@@ -72,12 +74,13 @@ export function Gate({ onOpen }: { onOpen: () => void }) {
   );
 }
 
-const NAV = [["story", "navStory"], ["invite", "navInvite"], ["events", "navEvents"], ["fun", "navFun"], ["venue", "navVenue"], ["rsvp", "navRsvp"]] as const;
+const NAV = [["story", "navStory"], ["invite", "navInvite"], ["events", "navEvents"], ["fun", "navFun"], ["booth", "navBooth"], ["venue", "navVenue"], ["rsvp", "navRsvp"]] as const;
 
 export function Header() {
   const { t } = useI18n();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  const horseX = useTransform(scaleX, (v) => `calc(${Math.min(1, Math.max(0, v)) * 100}% - 14px)`);
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     const f = () => setSolid(scrollY > 40);
@@ -98,7 +101,15 @@ export function Header() {
         </nav>
         <div className="ml-auto md:ml-2"><LangSwitch id="head" /></div>
       </div>
-      <motion.div className="btn-gold h-[3px] origin-left" style={{ scaleX }} />
+      <div className="relative">
+        <motion.div className="btn-gold h-[3px] origin-left" style={{ scaleX }} />
+        {/* the baraat horse rides along as you scroll */}
+        <motion.div aria-hidden className="pointer-events-none absolute top-[2px] text-accent" style={{ left: horseX }}>
+          <motion.div animate={{ y: [0, -3, 0], rotate: [-4, 4, -4] }} transition={{ duration: 0.5, repeat: Infinity }}>
+            <Horse className="h-7 w-7 drop-shadow" />
+          </motion.div>
+        </motion.div>
+      </div>
     </header>
   );
 }

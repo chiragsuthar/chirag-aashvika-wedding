@@ -147,6 +147,9 @@ html:not([lang="en"]) .kicker { letter-spacing: .06em; text-transform: none; fon
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+.twinkle { animation: twinkle 3.2s ease-in-out infinite; opacity: .3; }
+@keyframes twinkle { 0%, 100% { opacity: .2; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.2); } }
+
 /* Baraat mode: everything dances to the dhol */
 html.baraat main > section, html.baraat main > div, html.baraat footer { animation: baraat-bob .56s ease-in-out infinite alternate; transform-origin: 50% 100%; }
 html.baraat main > :nth-child(even) { animation-direction: alternate-reverse; }

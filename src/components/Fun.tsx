@@ -6,6 +6,7 @@ import { burst, dhol, modakRain, pop, shower, vibrate } from "../fx";
 import { art } from "./Icons";
 import { SectionHead } from "./Plan";
 import { Mehndi, Mojari } from "./Extras";
+import { DareWheel, Quiz, ScratchCard } from "./Party";
 
 function Tile({ className = "", children, tint, dark = false }: { className?: string; children: ReactNode; tint: string; dark?: boolean }) {
   return (
@@ -297,6 +298,9 @@ export function FunCorner() {
         <Tile tint="linear-gradient(160deg,#fffaf0,#f7e3c0)"><Modak /></Tile>
         <Tile dark className="md:col-span-2" tint="radial-gradient(120% 140% at 100% 0%,#3b1a5c,#1a1033 60%,#0b0a1f)"><Kundli /></Tile>
         <Tile tint="linear-gradient(160deg,#fff4e6,#f7d9b8)"><Mehndi /></Tile>
+        <Tile dark className="md:col-span-2" tint="radial-gradient(120% 140% at 0% 0%,#1f6f6a,#0d3b3a 60%,#062423)"><DareWheel /></Tile>
+        <Tile tint="linear-gradient(160deg,#ffffff,#fde8e4)"><ScratchCard /></Tile>
+        <Tile className="md:col-span-3" tint="linear-gradient(120deg,#fffaf0,#fde1e4 60%,#ffe7c2)"><Quiz /></Tile>
       </div>
     </section>
   );

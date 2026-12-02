@@ -7,6 +7,7 @@ import { art } from "./Icons";
 import { Lanterns, Mandala, Toran } from "./Magic";
 import { HiddenShoe } from "./Extras";
 import { HeroPhoto } from "./Photos";
+import { Reactions } from "./Party";
 
 function useCountdown() {
   const [now, setNow] = useState(Date.now());
@@ -112,6 +113,8 @@ export function Hero() {
             </>
           )}
         </div>
+
+        <Reactions />
 
         <motion.a href="#invite" className="mt-10 inline-flex flex-col items-center gap-1 text-sm text-fg/60"
           animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }}>

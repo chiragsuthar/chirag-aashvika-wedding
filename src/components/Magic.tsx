@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useI18n } from "../i18n";
+import { TIPS } from "../content";
 import { burst, dhol, shower } from "../fx";
 import { art } from "./Icons";
 
@@ -87,7 +88,8 @@ export function Toran({ className = "" }: { className?: string }) {
 
 /* ---------- Preloader ---------- */
 export function Preloader({ onDone }: { onDone: () => void }) {
-  const { t, d } = useI18n();
+  const { t, d, p } = useI18n();
+  const [tip] = useState(() => Math.floor(Math.random() * TIPS.length));
   const [n, setN] = useState(0);
   useEffect(() => {
     const start = performance.now(), dur = reduced() ? 200 : 1700;
@@ -109,6 +111,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       <div className="absolute bottom-[12vh] text-center">
         <div className="font-latin gold-text text-6xl font-semibold tabular-nums">{d(n)}</div>
         <p className="mt-2 text-sm text-fg/70">{t("loading")}</p>
+        <p className="mx-auto mt-4 max-w-xs px-4 text-sm font-semibold text-accent">{p(TIPS[tip])}</p>
       </div>
     </motion.div>
   );

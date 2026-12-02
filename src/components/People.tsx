@@ -5,6 +5,7 @@ import { useI18n } from "../i18n";
 import { burst, shower } from "../fx";
 import { art } from "./Icons";
 import { HiddenShoe, Magnetic } from "./Extras";
+import { BoardingPass } from "./Pass";
 import { SectionHead } from "./Plan";
 
 function useToast() {
@@ -184,6 +185,7 @@ export function Rsvp() {
               className="cursor-pointer rounded-full border border-ink/25 px-5 py-3 font-semibold text-ink hover:bg-white/60">{t("copyMsg")}</button>
           </div>
           <p className="text-xs text-ink-2">{t("waNote")}</p>
+          {yes && <BoardingPass name={name} n={n} />}
         </div>
       </div>
       {toast.node}
