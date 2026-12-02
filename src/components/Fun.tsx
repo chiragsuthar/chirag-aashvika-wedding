@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
-import { GUEST_TYPES, QUESTIONS, SHIELD_RESULT } from "../content";
+import { GUEST_TYPES, KUNDLI_STEPS, QUESTIONS, SHIELD_RESULT } from "../content";
 import { useI18n } from "../i18n";
 import { burst, dhol, modakRain, pop, shower, vibrate } from "../fx";
 import { art } from "./Icons";
@@ -225,6 +225,61 @@ function Modak() {
   );
 }
 
+/* ---------- Kundli Match-o-Meter (always 36/36) ---------- */
+function Kundli() {
+  const { t, p, d } = useI18n();
+  const [phase, setPhase] = useState<"idle" | "spin" | "done">("idle");
+  const [step, setStep] = useState(0);
+  const [score, setScore] = useState(0);
+  const run = () => {
+    setPhase("spin"); setStep(0); setScore(0);
+    let i = 0;
+    const iv = setInterval(() => {
+      i++;
+      setStep(Math.min(KUNDLI_STEPS.length - 1, Math.floor(i / 6)));
+      setScore(Math.floor(Math.random() * 37));
+      if (i >= KUNDLI_STEPS.length * 6) {
+        clearInterval(iv); setScore(36); setPhase("done");
+        const r = document.getElementById("kundli-gauge")?.getBoundingClientRect();
+        if (r) burst(r.left + r.width / 2, r.top + r.height / 2, 120);
+        shower(1500);
+      }
+    }, 110);
+  };
+  const angle = -90 + (score / 36) * 180;
+  return (
+    <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
+      <div className="min-w-0">
+        <h3 className="font-display lang-en-italic text-3xl font-bold text-gold-hi">{t("kundliTitle")}</h3>
+        <p className="mt-1 text-ivory/80">{t("kundliDesc")}</p>
+        <div className="mt-4 min-h-14">
+          <AnimatePresence mode="wait">
+            <motion.p key={phase + step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+              className={phase === "done" ? "font-display text-2xl font-bold text-gold-hi" : "text-ivory/90"}>
+              {phase === "spin" ? p(KUNDLI_STEPS[step]) : phase === "done" ? t("kundliResult") : ""}
+            </motion.p>
+          </AnimatePresence>
+        </div>
+        <motion.button type="button" onClick={run} disabled={phase === "spin"} whileTap={{ scale: 0.95 }}
+          className="btn-gold mt-2 cursor-pointer rounded-full px-6 py-2.5 font-bold disabled:opacity-60">🔮 {t("kundliBtn")}</motion.button>
+      </div>
+      <div id="kundli-gauge" className="relative mx-auto w-64">
+        <svg viewBox="0 0 200 120" className="w-full" aria-hidden>
+          <defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stopColor="#e0457b" /><stop offset=".5" stopColor="#f29d38" /><stop offset="1" stopColor="#7fbf9f" /></linearGradient></defs>
+          <path d="M20 105 A80 80 0 0 1 180 105" stroke="rgba(255,255,255,.12)" strokeWidth="16" fill="none" strokeLinecap="round" />
+          <path d="M20 105 A80 80 0 0 1 180 105" stroke="url(#kg)" strokeWidth="16" fill="none" strokeLinecap="round"
+            strokeDasharray="252" strokeDashoffset={252 - (score / 36) * 252} style={{ transition: "stroke-dashoffset .1s" }} />
+          <g transform={`rotate(${angle} 100 105)`} style={{ transition: "transform .12s" }}>
+            <path d="M100 105 L100 38" stroke="#fffaf0" strokeWidth="4" strokeLinecap="round" />
+          </g>
+          <circle cx="100" cy="105" r="8" fill="#f3d488" />
+        </svg>
+        <div className="-mt-2 text-center"><span className="font-latin text-4xl font-semibold text-gold-hi tabular-nums">{d(score)}</span><span className="text-ivory/70"> / {d(36)} {t("gunas")}</span></div>
+      </div>
+    </div>
+  );
+}
+
 export function FunCorner() {
   const { t } = useI18n();
   return (
@@ -235,6 +290,7 @@ export function FunCorner() {
         <Tile className="md:row-span-2" tint="linear-gradient(160deg,#e0457b,#a3123f)"><Dhol /></Tile>
         <Tile className="md:col-span-2" tint="linear-gradient(140deg,#f3d488,#f29d38)"><GuestType /></Tile>
         <Tile tint="linear-gradient(160deg,#fffaf0,#f7e3c0)"><Modak /></Tile>
+        <Tile className="md:col-span-3" tint="radial-gradient(120% 140% at 100% 0%,#3b1a5c,#1a1033 60%,#0b0a1f)"><Kundli /></Tile>
       </div>
     </section>
   );

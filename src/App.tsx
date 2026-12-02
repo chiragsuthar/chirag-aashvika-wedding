@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { AnimatePresence } from "motion/react";
 import Lenis from "lenis";
 import { Cursor, Gate, Header } from "./components/Chrome";
 import { Hero, Letter, Marquee } from "./components/Intro";
 import { Events, Venue } from "./components/Plan";
 import { FunCorner } from "./components/Fun";
 import { Family, Footer, Kids, Rsvp } from "./components/People";
+import { BaraatButton, MandapScroll, Preloader } from "./components/Magic";
 
 function wasOpened() {
   try { return sessionStorage.getItem("ca-open") === "1"; } catch { return false; }
@@ -12,6 +14,8 @@ function wasOpened() {
 
 export default function App() {
   const [open, setOpen] = useState(wasOpened);
+  const [loading, setLoading] = useState(true);
+  const doneLoading = useCallback(() => setLoading(false), []);
 
   // Buttery smooth scrolling (skipped for reduced motion)
   useEffect(() => {
@@ -24,8 +28,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "" : "hidden";
-  }, [open]);
+    document.body.style.overflow = open && !loading ? "" : "hidden";
+  }, [open, loading]);
 
   const onOpen = () => {
     try { sessionStorage.setItem("ca-open", "1"); } catch { /* ignore */ }
@@ -34,12 +38,14 @@ export default function App() {
 
   return (
     <>
+      <AnimatePresence>{loading && <Preloader key="pre" onDone={doneLoading} />}</AnimatePresence>
       {!open && <Gate onOpen={onOpen} />}
       <Header />
       <main>
         <Hero />
         <Marquee />
         <Letter />
+        <MandapScroll />
         <Events />
         <FunCorner />
         <Venue />
@@ -49,6 +55,7 @@ export default function App() {
       </main>
       <Footer />
       <Cursor />
+      {open && <BaraatButton />}
     </>
   );
 }

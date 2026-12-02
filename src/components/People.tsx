@@ -199,6 +199,7 @@ export function Footer() {
           <p className="kicker text-marigold">{t("hostTitle")}</p>
           <p className="font-display mt-3 text-2xl font-semibold text-gold-hi">{t("host1")}</p>
           <p className="font-display text-2xl font-semibold text-gold-hi">{t("host2")}</p>
+          <p className="font-display text-2xl font-semibold text-gold-hi">{t("host3")}</p>
           <address className="mt-3 max-w-[50ch] text-ivory/75 not-italic">{t("hostAddr")}</address>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3 md:justify-start">
             <span className="font-semibold">{t("mobile")} <span className="select-all tabular-nums">{d(PHONE_DISPLAY)}</span></span>

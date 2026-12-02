@@ -10,10 +10,15 @@ export function SectionHead({ kicker, title, dark = true }: { kicker: string; ti
     <div className="text-center">
       <motion.p initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
         className={`kicker ${dark ? "text-marigold" : "text-maroon"}`}>{kicker}</motion.p>
-      <motion.h2 initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
-        className={`font-display lang-en-italic mt-2 text-[clamp(2.4rem,7vw,4.6rem)] leading-[1.05] font-bold text-balance ${dark ? "text-ivory" : "text-ink"}`}>
-        {title}
-      </motion.h2>
+      <h2 aria-label={title}
+        className={`font-display lang-en-italic mt-2 flex flex-wrap justify-center gap-x-[0.28em] text-[clamp(2.4rem,7vw,4.6rem)] leading-[1.1] font-bold ${dark ? "text-ivory" : "text-ink"}`}>
+        {title.split(" ").map((w, i) => (
+          <span key={i} aria-hidden className="inline-block overflow-hidden pb-1">
+            <motion.span className="inline-block" initial={{ y: "105%", rotate: 6 }} whileInView={{ y: 0, rotate: 0 }} viewport={{ once: true }}
+              transition={{ delay: 0.08 * i, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}>{w}</motion.span>
+          </span>
+        ))}
+      </h2>
     </div>
   );
 }

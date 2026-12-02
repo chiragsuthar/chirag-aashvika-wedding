@@ -35,7 +35,7 @@
 html[lang="hi"] { --fd: "Baloo 2", system-ui, sans-serif; --fb: "Hind", system-ui, sans-serif; --fv: "Tiro Devanagari Hindi", "Hind", serif; }
 html[lang="en"] { --fd: "Fraunces", Georgia, serif; --fb: "Manrope", system-ui, sans-serif; --fv: "Fraunces", Georgia, serif; }
 
-html { scroll-padding-top: 80px; overflow-x: clip; }
+html { scroll-padding-top: 80px; }
 body, main { overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -49,7 +49,6 @@ body {
   color: var(--color-ivory);
   font-family: var(--fb);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 /* film grain */
 body::after {
@@ -88,3 +87,10 @@ html:not([lang="en"]) .kicker { letter-spacing: .06em; text-transform: none; fon
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Baraat mode: everything dances to the dhol */
+html.baraat main > section, html.baraat main > div, html.baraat footer { animation: baraat-bob .56s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+html.baraat main > :nth-child(even) { animation-direction: alternate-reverse; }
+html.baraat h1, html.baraat h2 { animation: baraat-pulse .28s ease-in-out infinite alternate; }
+@keyframes baraat-bob { from { transform: rotate(-1.2deg) translateY(0); } to { transform: rotate(1.2deg) translateY(-8px); } }
+@keyframes baraat-pulse { to { transform: scale(1.04); filter: drop-shadow(0 0 12px rgb(243 212 136 / .6)); } }

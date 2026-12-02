@@ -4,6 +4,7 @@ import { COUNT_JOKES, MANTRAS, WEDDING_UTC } from "../content";
 import { useI18n } from "../i18n";
 import { burst, shower } from "../fx";
 import { art } from "./Icons";
+import { Lanterns, Mandala, Toran } from "./Magic";
 
 function useCountdown() {
   const [now, setNow] = useState(Date.now());
@@ -41,10 +42,15 @@ export function Hero() {
   const cells = [[d(c.D), t("cDays")], [pad(c.H), t("cHours")], [pad(c.M), t("cMins")], [pad(c.S), t("cSecs")]];
   return (
     <section ref={ref} id="top" className="relative overflow-hidden pt-28 pb-20">
-      <motion.img style={{ y: yVine }} src={art("vines")} alt="" className="pointer-events-none absolute top-0 left-0 w-56 opacity-30 invert sm:w-80" />
-      <motion.img style={{ y: yVine }} src={art("vines")} alt="" className="pointer-events-none absolute top-0 right-0 w-56 -scale-x-100 opacity-30 invert sm:w-80" />
+      <Lanterns />
+      <Toran className="absolute top-14 left-0 h-20 opacity-95 sm:h-28" />
+      <motion.img style={{ y: yVine }} src={art("vines")} alt="" className="pointer-events-none absolute top-0 left-0 w-56 opacity-25 invert sm:w-80" />
+      <motion.img style={{ y: yVine }} src={art("vines")} alt="" className="pointer-events-none absolute top-0 right-0 w-56 -scale-x-100 opacity-25 invert sm:w-80" />
 
-      <motion.div style={{ y: yTitle }} className="gutter relative mx-auto max-w-6xl text-center">
+      <motion.div style={{ y: yTitle }} className="gutter relative mx-auto max-w-6xl pt-16 text-center">
+        <div className="pointer-events-none absolute top-[-130px] left-1/2 w-[min(560px,130vw)] -translate-x-1/2 opacity-35">
+          <Mandala className="w-full" />
+        </div>
         <motion.button type="button" aria-label="Shri Ganesh" onClick={(e) => burst(e.clientX, e.clientY, 40)}
           initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
           className="mx-auto block cursor-pointer rounded-full bg-ivory p-3 shadow-[0_0_0_6px_rgba(212,162,76,.35),0_0_60px_rgba(243,212,136,.35)]">
@@ -139,8 +145,9 @@ export function Letter() {
   return (
     <section ref={ref} id="invite" className="gutter relative mx-auto max-w-5xl py-24">
       <motion.div initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8 }}
-        style={{ rotate: rot }} className="diamond-band rounded-[2rem] p-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
-        <div className="paper paper-frame rounded-[1.5rem] px-5 py-12 text-center sm:px-14">
+        style={{ rotate: rot }} className="diamond-band relative rounded-[2rem] p-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
+        <Toran className="absolute -top-6 left-0 z-10 h-16 sm:h-24" />
+        <div className="paper paper-frame rounded-[1.5rem] px-5 pt-20 pb-12 text-center sm:px-14">
           <p className="kicker text-maroon">卐 {t("letterTitle")} 卐</p>
           <p className="font-display lang-en-italic mt-6 text-xl font-semibold">{t("dear")}</p>
           <p className="mx-auto mt-4 max-w-[62ch] leading-relaxed text-ink-2">{t("p1")}</p>

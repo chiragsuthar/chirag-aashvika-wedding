@@ -12,8 +12,8 @@ const DIGITS: Record<Lang, string> = { gu: "૦૧૨૩૪૫૬૭૮૯", hi:
 export const toDigits = (v: string | number, l: Lang) =>
   String(v).replace(/[0-9]/g, (c) => DIGITS[l][+c]);
 
-export const PHONE_DISPLAY = "79845 50313";
-export const PHONE_WA = "917984550313";
+export const PHONE_DISPLAY = "92659 81003";
+export const PHONE_WA = "919265981003";
 export const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Navrang+Party+Plot%2C+Supercity+Road%2C+Bhadaj%2C+Ahmedabad";
 // Hasta Melap: 24 Jan 2027, 18:30 IST
@@ -138,15 +138,16 @@ export const T = {
   copied: ["કૉપી થઈ ગયું", "कॉपी हो गया", "Copied"],
   copyFail: ["કૉપી ન થયું; લખાણ પસંદ કરીને કૉપી કરો", "कॉपी नहीं हुआ; टेक्स्ट चुनकर कॉपी करें", "Couldn't copy. Select the text and copy it"],
   waNote: [
-    "WhatsApp ખૂલશે અને સંદેશ ૭૯૮૪૫ ૫૦૩૧૩ પર મોકલવા તૈયાર હશે.",
-    "WhatsApp खुलेगा और संदेश ७९८४५ ५०३१३ पर भेजने के लिए तैयार होगा।",
-    "WhatsApp opens with your message ready to send to 79845 50313.",
+    "WhatsApp ખૂલશે અને સંદેશ ૯૨૬૫૯ ૮૧૦૦૩ પર મોકલવા તૈયાર હશે.",
+    "WhatsApp खुलेगा और संदेश ९२६५९ ८१००३ पर भेजने के लिए तैयार होगा।",
+    "WhatsApp opens with your message ready to send to 92659 81003.",
   ],
   preview: ["આપનો સંદેશ", "आपका संदेश", "Your message"],
 
   hostTitle: ["નિમંત્રક", "निमंत्रक", "Your hosts"],
   host1: ["શ્રી વિષ્ણુભાઈ લલ્લુભાઈ સુથાર", "श्री विष्णुभाई लल्लुभाई सुथार", "Shri Vishnubhai Lallubhai Suthar"],
   host2: ["અ.સૌ. વર્ષાબેન વિષ્ણુભાઈ સુથાર", "अ.सौ. वर्षाबेन विष्णुभाई सुथार", "Smt. Varshaben Vishnubhai Suthar"],
+  host3: ["દેવ વિષ્ણુભાઈ સુથાર", "देव विष्णुभाई सुथार", "Dev Vishnubhai Suthar"],
   hostAddr: [
     "બી-૩૦૪, શિખર લેન્ડમાર્ક, નિયર ભગવતી ફાર્મ, બીસાઈડ અપોલો ઈન્ટરનેશનલ સ્કૂલની બાજુમાં, ત્રાગડ, અમદાવાદ, ગુજરાત – ૩૮૨૪૭૦",
     "बी-३०४, शिखर लैंडमार्क, भगवती फार्म के पास, अपोलो इंटरनेशनल स्कूल के बगल में, त्रागड, अहमदाबाद, गुजरात – ३८२४७०",
@@ -154,6 +155,19 @@ export const T = {
   ],
   mobile: ["મો.", "मो.", "Mobile"],
   copy: ["કૉપી", "कॉपी", "Copy"],
+  loading: ["શુભ ઘડી આવી રહી છે…", "शुभ घड़ी आ रही है…", "The auspicious hour approaches…"],
+  mandapKicker: ["હસ્તમેળાપ · ૨૪.૦૧.૨૦૨૭", "हस्त मिलाप · २४.०१.२०२७", "Hasta Melap · 24.01.2027"],
+  mandap1: ["બે પરિવાર", "दो परिवार", "Two families"],
+  mandap2: ["સાત ફેરા", "सात फेरे", "Seven pheras"],
+  mandap3: ["એક સુંદર સફર", "एक सुंदर सफ़र", "One beautiful journey"],
+  mandapHint: ["સ્ક્રોલ કરતા રહો, મંડપ સજી રહ્યો છે", "स्क्रॉल करते रहें, मंडप सज रहा है", "Keep scrolling, the mandap is being decorated"],
+  kundliTitle: ["કુંડળી મેચ-ઓ-મીટર", "कुंडली मैच-ओ-मीटर", "Kundli Match-o-Meter"],
+  kundliDesc: ["ચિરાગ અને આશ્વિકાના ગુણ મેળવો. પંડિતજીનું કૉમ્પ્યુટર તૈયાર છે.", "चिराग और आश्विका के गुण मिलाइए। पंडितजी का कंप्यूटर तैयार है।", "Match Chirag and Aashvika's gunas. Panditji's computer is ready."],
+  kundliBtn: ["ગુણ મેળવો", "गुण मिलाओ", "Match the gunas"],
+  kundliResult: ["૩૬ માંથી ૩૬ ગુણ! પરફેક્ટ જોડી. (અમે બે વાર ચેક કર્યું.)", "३६ में से ३६ गुण! परफ़ेक्ट जोड़ी। (हमने दो बार जाँचा।)", "36 out of 36 gunas! A perfect match. (We checked twice.)"],
+  gunas: ["ગુણ", "गुण", "gunas"],
+  baraat: ["બારાત મોડ", "बारात मोड", "Baraat mode"],
+  baraatOn: ["બારાત બંધ કરો", "बारात रोको", "Stop the baraat"],
   madeWith: ["પ્રેમથી બનાવેલ · ચિરાગ ♥ આશ્વિકા", "प्रेम से बनाया · चिराग ♥ आश्विका", "Made with love · Chirag ♥ Aashvika"],
 } as const satisfies Record<string, Tri>;
 export type TKey = keyof typeof T;
@@ -163,6 +177,13 @@ export const COUNT_JOKES: Tri[] = [
   ["ઢોલ ધમાકેદાર વાગવામાં બાકી", "ढोल धमाकेदार बजने में बाकी", "until the dhol gets loud"],
   ["વર્ષના સૌથી સ્વાદિષ્ટ જમણમાં બાકી", "साल के सबसे स्वादिष्ट भोजन में बाकी", "until the best dinner of the year"],
   ["હસ્તમેળાપની શુભ ઘડીને બાકી", "हस्त मिलाप की शुभ घड़ी में बाकी", "until the Hasta Melap"],
+];
+
+export const KUNDLI_STEPS: Tri[] = [
+  ["ગ્રહો ગણાય છે…", "ग्रह गिने जा रहे हैं…", "Counting the planets…"],
+  ["મંગળ દોષ શોધાય છે… મળ્યો નહીં!", "मंगल दोष ढूँढ रहे हैं… नहीं मिला!", "Looking for Mangal dosh… none found!"],
+  ["મમ્મીની મંજૂરી લેવાય છે…", "मम्मी की मंज़ूरी ली जा रही है…", "Getting Mummy's approval…"],
+  ["મામાની સહી લેવાય છે…", "मामा के दस्तख़त लिए जा रहे हैं…", "Getting Mama's signature…"],
 ];
 
 export const MANTRAS: Tri[] = [
