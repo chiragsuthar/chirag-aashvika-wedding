@@ -1,10 +1,11 @@
-import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform, useVelocity } from "motion/react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { COUNT_JOKES, MANTRAS, WEDDING_UTC } from "../content";
 import { useI18n } from "../i18n";
 import { burst, shower } from "../fx";
 import { art } from "./Icons";
 import { Lanterns, Mandala, Toran } from "./Magic";
+import { HiddenShoe } from "./Extras";
 
 function useCountdown() {
   const [now, setNow] = useState(Date.now());
@@ -65,13 +66,14 @@ export function Hero() {
             <span key={k} className="overflow-hidden py-2">
               <motion.button type="button" onClick={nameTap}
                 initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ delay: 0.45 + i * 0.18, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}
-                whileHover={{ scale: 1.03, rotate: i ? 1 : -1 }}
-                className={`block w-full cursor-pointer text-[clamp(3.4rem,14vw,10rem)] ${i ? "text-rani" : "text-ivory"}`}>
+                whileHover={{ scale: 1.04, rotate: i ? 1.5 : -1.5 }}
+                whileTap={{ scaleX: 1.25, scaleY: 0.8, transition: { type: "spring", stiffness: 600, damping: 8 } }}
+                className={`block w-full cursor-pointer py-2 text-[clamp(3.4rem,14vw,10rem)] ${i ? "grad-bride" : "grad-groom"}`}>
                 {t(k)}
               </motion.button>
               {i === 0 && (
                 <motion.span initial={{ scale: 0 }} animate={{ scale: 1, rotate: [0, -10, 0] }} transition={{ delay: 0.9, type: "spring" }}
-                  className="font-latin mx-auto -my-3 block text-[clamp(2.6rem,8vw,5rem)] text-gold italic">&amp;</motion.span>
+                  className="font-script mx-auto -my-4 block text-[clamp(3rem,10vw,6.5rem)] leading-none font-normal text-gold">&amp;</motion.span>
               )}
             </span>
           ))}
@@ -119,18 +121,21 @@ export function Hero() {
 
 export function Marquee() {
   const { p, t } = useI18n();
+  const { scrollY } = useScroll();
+  const vel = useSpring(useVelocity(scrollY), { stiffness: 300, damping: 50 });
+  const skew = useTransform(vel, [-2500, 0, 2500], [14, 0, -14]);
   const items = [t("shubh"), ...MANTRAS.map((m) => p(m)), "शुभ विवाह", "શુભ વિવાહ", "Shubh Vivah"];
   const row = [...items, ...items];
   return (
     <div className="overflow-hidden py-6">
     <div className="relative -mx-4 -rotate-2 overflow-hidden border-y border-gold/50 bg-emerald py-4 shadow-2xl" aria-hidden onClick={() => shower(1200)}>
-      <div className="marquee gap-10 whitespace-nowrap">
+      <motion.div style={{ skewX: skew }}><div className="marquee gap-10 whitespace-nowrap">
         {row.map((s, i) => (
           <span key={i} className="font-display flex items-center gap-10 text-2xl font-semibold text-gold-hi sm:text-3xl">
             {s}<span className="text-marigold">✿</span>
           </span>
         ))}
-      </div>
+      </div></motion.div>
     </div>
     </div>
   );
@@ -142,10 +147,20 @@ export function Letter() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const yL = useTransform(scrollYProgress, [0, 1], [60, -60]);
   const rot = useTransform(scrollYProgress, [0, 1], [-4, 4]);
+  const tx = useMotionValue(0), ty = useMotionValue(0);
+  const rX = useSpring(ty, { stiffness: 120, damping: 14 }), rY = useSpring(tx, { stiffness: 120, damping: 14 });
+  const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    tx.set(((e.clientX - r.left) / r.width - 0.5) * 10);
+    ty.set(-((e.clientY - r.top) / r.height - 0.5) * 8);
+  };
   return (
     <section ref={ref} id="invite" className="gutter relative mx-auto max-w-5xl py-24">
       <motion.div initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.8 }}
-        style={{ rotate: rot }} className="diamond-band relative rounded-[2rem] p-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
+        onPointerMove={tilt} onPointerLeave={() => { tx.set(0); ty.set(0); }}
+        style={{ rotate: rot, rotateX: rX, rotateY: rY, transformPerspective: 1200 }} className="diamond-band relative rounded-[2rem] p-3 shadow-[0_40px_80px_-30px_rgba(0,0,0,.8)]">
+        <HiddenShoe n={1} className="right-6 bottom-6 rotate-12" />
         <Toran className="absolute -top-6 left-0 z-10 h-16 sm:h-24" />
         <div className="paper paper-frame rounded-[1.5rem] px-5 pt-20 pb-12 text-center sm:px-14">
           <p className="kicker text-maroon">卐 {t("letterTitle")} 卐</p>

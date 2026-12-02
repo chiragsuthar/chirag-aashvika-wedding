@@ -4,6 +4,7 @@ import { BLESSINGS, FAMILY_A, FAMILY_B, KIDS, NO_LINES, PHONE_DISPLAY, PHONE_WA,
 import { useI18n } from "../i18n";
 import { burst, shower } from "../fx";
 import { art } from "./Icons";
+import { HiddenShoe, Magnetic } from "./Extras";
 import { SectionHead } from "./Plan";
 
 function useToast() {
@@ -67,7 +68,8 @@ export function Family() {
   return (
     <section className="gutter mx-auto max-w-5xl py-20">
       <div className="diamond-band rounded-[2rem] p-3">
-        <div className="paper paper-frame rounded-[1.5rem] px-6 py-12 sm:px-12">
+        <div className="paper paper-frame relative rounded-[1.5rem] px-6 py-12 sm:px-12">
+          <HiddenShoe n={3} className="top-5 left-5 -rotate-6" />
           <SectionHead kicker={t("familyKicker")} title={`${t("famA")} · ${t("famB")}`} dark={false} />
           <div className="mt-10 grid items-start gap-10 text-center md:grid-cols-[1fr_auto_1fr] md:text-left">
             {col(t("famA"), FAMILY_A, -20)}
@@ -117,10 +119,10 @@ export function Rsvp() {
       <div className="paper mt-10 grid gap-8 rounded-[2rem] p-6 sm:p-10 md:grid-cols-[1.1fr_.9fr]">
         <form className="grid content-start gap-5" onSubmit={(e) => e.preventDefault()}>
           <div className="relative flex min-h-16 flex-wrap items-center gap-3">
-            <motion.button type="button" onClick={pickYes} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
+            <Magnetic strength={0.3}><motion.button type="button" onClick={pickYes} whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
               className={`cursor-pointer rounded-full px-6 py-3 font-bold shadow-lg ${yes ? "btn-gold" : "bg-ink/10 text-ink"}`}>
               ✓ {t("yesBtn")}
-            </motion.button>
+            </motion.button></Magnetic>
             <motion.button type="button" onPointerEnter={(e) => e.pointerType === "mouse" && dodge()} onClick={pickNo}
               animate={{ x: noPos.x, y: noPos.y, rotate: lastNo ? 0 : noTries * 7 }} transition={{ type: "spring", stiffness: 380, damping: 16 }}
               className={`cursor-pointer rounded-full border px-5 py-3 text-sm font-semibold ${!yes ? "border-maroon bg-maroon text-white" : "border-ink/25 text-ink-2"}`}>

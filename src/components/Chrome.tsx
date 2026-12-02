@@ -4,6 +4,7 @@ import { LANGS } from "../content";
 import { useI18n } from "../i18n";
 import { shower } from "../fx";
 import { art } from "./Icons";
+import { Magnetic } from "./Extras";
 
 export function LangSwitch({ id, light = false }: { id: string; light?: boolean }) {
   const { lang, setLang } = useI18n();
@@ -54,16 +55,16 @@ export function Gate({ onOpen }: { onOpen: () => void }) {
             <motion.img src={art("ganesh")} alt="" className="w-28" animate={{ y: [0, -6, 0] }} transition={{ duration: 4, repeat: Infinity }} />
             <p className="mt-1 text-sm text-ink-2">{t("mantra")}</p>
             <h1 className="font-display lang-en-italic mt-3 text-5xl leading-tight font-bold text-maroon sm:text-6xl">
-              {t("groom")} <span className="font-latin text-gold italic">&amp;</span> {t("bride")}
+              {t("groom")} <span className="font-script px-1 text-gold not-italic">&amp;</span> {t("bride")}
             </h1>
             <p className="mt-1 mb-5">{t("gateSub")}</p>
             <LangSwitch id="gate" light />
-            <motion.button type="button" onClick={open} whileHover={{ scale: 1.06, rotate: -2 }} whileTap={{ scale: 0.94 }}
+            <Magnetic strength={0.4}><motion.button type="button" onClick={open} whileHover={{ scale: 1.06, rotate: -2 }} whileTap={{ scale: 0.94 }}
               className="font-display mt-7 grid h-36 w-36 cursor-pointer place-items-center rounded-full p-4 text-lg leading-tight font-semibold text-white shadow-[0_14px_40px_-10px_rgba(138,21,56,.7),inset_0_0_0_4px_rgba(255,255,255,.15),inset_0_0_0_8px_rgba(212,162,76,.6)]"
               style={{ background: "radial-gradient(circle at 35% 30%, #b2325a, #8a1538 60%, #560f25)" }}
               animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 2.4, repeat: Infinity }}>
               {t("gateOpen")}
-            </motion.button>
+            </motion.button></Magnetic>
           </motion.div>
         )}
       </AnimatePresence>

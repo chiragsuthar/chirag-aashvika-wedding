@@ -5,6 +5,7 @@ import { useI18n } from "../i18n";
 import { burst, dhol, modakRain, pop, shower, vibrate } from "../fx";
 import { art } from "./Icons";
 import { SectionHead } from "./Plan";
+import { Mehndi, Mojari } from "./Extras";
 
 function Tile({ className = "", children, tint }: { className?: string; children: ReactNode; tint: string }) {
   return (
@@ -285,12 +286,17 @@ export function FunCorner() {
   return (
     <section id="fun" className="gutter mx-auto max-w-6xl py-24">
       <SectionHead kicker={t("funKicker")} title={t("funTitle")} />
-      <div className="mt-12 grid gap-5 md:grid-cols-3">
-        <Tile className="md:col-span-2 md:row-span-2" tint="linear-gradient(150deg,#16594c,#0b3029)"><Shield /></Tile>
+      <motion.p initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
+        className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3 rounded-full bg-white/[.06] px-5 py-2.5 text-sm text-ivory/90 ring-1 ring-gold/40">
+        <Mojari className="h-5 w-10 shrink-0" />{t("shoeHint")}
+      </motion.p>
+      <div className="mt-10 grid gap-5 md:grid-cols-3">
+        <Tile className="md:col-span-2 md:row-span-2" tint="linear-gradient(150deg,var(--color-emerald-2),var(--color-night))"><Shield /></Tile>
         <Tile className="md:row-span-2" tint="linear-gradient(160deg,#e0457b,#a3123f)"><Dhol /></Tile>
         <Tile className="md:col-span-2" tint="linear-gradient(140deg,#f3d488,#f29d38)"><GuestType /></Tile>
         <Tile tint="linear-gradient(160deg,#fffaf0,#f7e3c0)"><Modak /></Tile>
-        <Tile className="md:col-span-3" tint="radial-gradient(120% 140% at 100% 0%,#3b1a5c,#1a1033 60%,#0b0a1f)"><Kundli /></Tile>
+        <Tile className="md:col-span-2" tint="radial-gradient(120% 140% at 100% 0%,#3b1a5c,#1a1033 60%,#0b0a1f)"><Kundli /></Tile>
+        <Tile tint="linear-gradient(160deg,#fff4e6,#f7d9b8)"><Mehndi /></Tile>
       </div>
     </section>
   );

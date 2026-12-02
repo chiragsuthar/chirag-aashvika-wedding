@@ -168,6 +168,15 @@ export const T = {
   gunas: ["ગુણ", "गुण", "gunas"],
   baraat: ["બારાત મોડ", "बारात मोड", "Baraat mode"],
   baraatOn: ["બારાત બંધ કરો", "बारात रोको", "Stop the baraat"],
+  themeTitle: ["રંગ પસંદ કરો", "रंग चुनें", "Pick a colour"],
+  shoeHint: ["પ્સ્સ્… વરરાજાની મોજડી આ પેજ પર ૩ જગ્યાએ છુપાવી છે. બધી શોધી કાઢો!", "पस्स्… दूल्हे की मोजड़ी इस पेज पर ३ जगह छुपाई गई है। सब ढूँढ निकालिए!", "Psst… the groom's mojaris are hidden in 3 places on this page. Find them all!"],
+  shoeFound: ["મોજડી મળી", "मोजड़ी मिली", "Shoes found"],
+  shoeWin: ["ત્રણેય મળી ગઈ! હવે ચિરાગ પાસેથી ₹૧૧,૦૦૦ નેગ માંગો, પછી જ પાછી આપજો!", "तीनों मिल गईं! अब चिराग से ₹११,००० नेग माँगिए, तभी लौटाइए!", "All 3 found! Now ask Chirag for ₹11,000 before you give them back!"],
+  shoeOne: ["એક મોજડી મળી! બાકીની શોધો…", "एक मोजड़ी मिली! बाकी ढूँढिए…", "Found one! Keep hunting…"],
+  mehndiTitle: ["મહેંદી સ્ટુડિયો", "मेहंदी स्टूडियो", "Mehndi Studio"],
+  mehndiDesc: ["આંગળીથી મહેંદી ડિઝાઇન બનાવો. એમાં ચિરાગનું નામ છુપાવો તો બોનસ!", "उँगली से मेहंदी डिज़ाइन बनाइए। उसमें चिराग का नाम छुपाएँ तो बोनस!", "Draw a mehndi design with your finger. Bonus points for hiding Chirag's name in it!"],
+  mehndiAuto: ["ઓટો ડિઝાઇન", "ऑटो डिज़ाइन", "Auto design"],
+  mehndiClear: ["ધોઈ નાખો", "धो डालो", "Wash off"],
   madeWith: ["પ્રેમથી બનાવેલ · ચિરાગ ♥ આશ્વિકા", "प्रेम से बनाया · चिराग ♥ आश्विका", "Made with love · Chirag ♥ Aashvika"],
 } as const satisfies Record<string, Tri>;
 export type TKey = keyof typeof T;
@@ -184,6 +193,13 @@ export const KUNDLI_STEPS: Tri[] = [
   ["મંગળ દોષ શોધાય છે… મળ્યો નહીં!", "मंगल दोष ढूँढ रहे हैं… नहीं मिला!", "Looking for Mangal dosh… none found!"],
   ["મમ્મીની મંજૂરી લેવાય છે…", "मम्मी की मंज़ूरी ली जा रही है…", "Getting Mummy's approval…"],
   ["મામાની સહી લેવાય છે…", "मामा के दस्तख़त लिए जा रहे हैं…", "Getting Mama's signature…"],
+];
+
+export const THEMES: { id: string; name: Tri; swatch: [string, string] }[] = [
+  { id: "panna", name: ["પન્ના", "पन्ना", "Emerald"], swatch: ["#0e4a3f", "#d4a24c"] },
+  { id: "rani", name: ["રાણી ગુલાબી", "रानी गुलाबी", "Rani pink"], swatch: ["#7d1a4c", "#ffb347"] },
+  { id: "haldi", name: ["હલ્દી", "हल्दी", "Haldi"], swatch: ["#a85a0b", "#ffd166"] },
+  { id: "neelam", name: ["નીલમ", "नीलम", "Sapphire"], swatch: ["#24438f", "#f3d488"] },
 ];
 
 export const MANTRAS: Tri[] = [

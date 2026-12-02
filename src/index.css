@@ -21,18 +21,23 @@
   --font-body: var(--fb);
   --font-verse: var(--fv);
   --font-latin: "Fraunces", Georgia, serif;
+  --font-script: "Pinyon Script", "Fraunces", cursive;
   --font-ui: "Manrope", system-ui, sans-serif;
 }
 
 :root {
-  --fd: "Baloo Bhai 2", "Baloo 2", system-ui, sans-serif;
+  --glow1: rgb(224 69 123 / .16);
+  --glow2: rgb(242 157 56 / .12);
+  --grad-groom: linear-gradient(100deg, #fffaf0 10%, #f3d488 45%, #fffaf0 60%, #f6d98c 90%);
+  --grad-bride: linear-gradient(100deg, #ff7aa8 0%, #f29d38 35%, #ff5d8f 65%, #ffd166 100%);
+  --fd: "Shrikhand", "Baloo Bhai 2", system-ui, sans-serif;
   --fb: "Hind Vadodara", "Hind", system-ui, sans-serif;
   --fv: "Hind Vadodara", "Hind", system-ui, sans-serif;
   --gold-grad: linear-gradient(100deg, #8a5a12 0%, #c99439 28%, #f6d98c 50%, #c99439 72%, #8a5a12 100%);
   --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e4a3f'/%3E%3Cpath d='M8 1.5 14.5 8 8 14.5 1.5 8Z' fill='none' stroke='%23d8ad5a' stroke-width='1.1'/%3E%3Cpath d='M8 5.2 10.8 8 8 10.8 5.2 8Z' fill='%23d8ad5a'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
-html[lang="hi"] { --fd: "Baloo 2", system-ui, sans-serif; --fb: "Hind", system-ui, sans-serif; --fv: "Tiro Devanagari Hindi", "Hind", serif; }
+html[lang="hi"] { --fd: "Rozha One", "Baloo 2", serif; --fb: "Hind", system-ui, sans-serif; --fv: "Tiro Devanagari Hindi", "Hind", serif; }
 html[lang="en"] { --fd: "Fraunces", Georgia, serif; --fb: "Manrope", system-ui, sans-serif; --fv: "Fraunces", Georgia, serif; }
 
 html { scroll-padding-top: 80px; }
@@ -43,8 +48,8 @@ html.lenis, html.lenis body { height: auto; }
 body {
   margin: 0;
   background:
-    radial-gradient(900px 600px at 85% -10%, rgb(224 69 123 / .14), transparent 60%),
-    radial-gradient(900px 700px at 0% 20%, rgb(242 157 56 / .10), transparent 60%),
+    radial-gradient(900px 600px at 85% -10%, var(--glow1), transparent 60%),
+    radial-gradient(900px 700px at 0% 20%, var(--glow2), transparent 60%),
     var(--color-night);
   color: var(--color-ivory);
   font-family: var(--fb);
@@ -57,6 +62,36 @@ body::after {
   animation: grain 1.2s steps(6) infinite;
 }
 @keyframes grain { 0%{transform:translate(0,0)} 50%{transform:translate(-3%,2%)} 100%{transform:translate(2%,-3%)} }
+
+/* ---------- Colour themes ---------- */
+html[data-theme="rani"] {
+  --color-night: #23061a; --color-emerald: #5c0f36; --color-emerald-2: #801a4e; --color-rani: #ffb347; --color-marigold: #ff8fb3; --color-leaf: #ffd1e0;
+  --glow1: rgb(255 179 71 / .18); --glow2: rgb(255 95 150 / .18);
+  --grad-bride: linear-gradient(100deg, #ffd1e0 0%, #ff8fb3 35%, #fff3c4 55%, #ffb347 100%);
+  --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%235c0f36'/%3E%3Cpath d='M8 1.5 14.5 8 8 14.5 1.5 8Z' fill='none' stroke='%23f3c46b' stroke-width='1.1'/%3E%3Cpath d='M8 5.2 10.8 8 8 10.8 5.2 8Z' fill='%23f3c46b'/%3E%3C/svg%3E");
+}
+html[data-theme="haldi"] {
+  --color-night: #261102; --color-emerald: #7a3a04; --color-emerald-2: #a2560c; --color-rani: #ff5d8f; --color-marigold: #ffd166; --color-leaf: #9be08b;
+  --glow1: rgb(255 209 102 / .2); --glow2: rgb(255 93 143 / .14);
+  --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237a3a04'/%3E%3Cpath d='M8 1.5 14.5 8 8 14.5 1.5 8Z' fill='none' stroke='%23ffd166' stroke-width='1.1'/%3E%3Cpath d='M8 5.2 10.8 8 8 10.8 5.2 8Z' fill='%23ffd166'/%3E%3C/svg%3E");
+}
+html[data-theme="neelam"] {
+  --color-night: #050b22; --color-emerald: #172b66; --color-emerald-2: #23428f; --color-rani: #ff6fb5; --color-marigold: #ffb347; --color-leaf: #8fd3ff;
+  --glow1: rgb(143 211 255 / .16); --glow2: rgb(255 111 181 / .16);
+  --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23172b66'/%3E%3Cpath d='M8 1.5 14.5 8 8 14.5 1.5 8Z' fill='none' stroke='%23e9c46a' stroke-width='1.1'/%3E%3Cpath d='M8 5.2 10.8 8 8 10.8 5.2 8Z' fill='%23e9c46a'/%3E%3C/svg%3E");
+}
+body { transition: background-color .6s; }
+
+/* circular reveal when switching colour theme */
+html.theme-vt::view-transition-old(root) { animation: none; }
+html.theme-vt::view-transition-new(root) { animation: theme-reveal .8s cubic-bezier(.7,0,.2,1); }
+@keyframes theme-reveal { from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); } to { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); } }
+
+/* ---------- Type ---------- */
+html:not([lang="en"]) .font-display { font-synthesis: none; font-weight: 400 !important; letter-spacing: .005em; }
+.grad-groom, .grad-bride { background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 7s linear infinite; }
+.grad-groom { background-image: var(--grad-groom); }
+.grad-bride { background-image: var(--grad-bride); animation-duration: 5s; }
 
 .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .gold-text { background: var(--gold-grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }

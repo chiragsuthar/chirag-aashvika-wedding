@@ -4,6 +4,7 @@ import { DAYS, EVENTS, MAPS_URL, evStart, fmtTime, gcalUrl } from "../content";
 import { useI18n } from "../i18n";
 import { burst, dhol } from "../fx";
 import { EventIcon, Horse, art } from "./Icons";
+import { HiddenShoe, Magnetic } from "./Extras";
 
 export function SectionHead({ kicker, title, dark = true }: { kicker: string; title: string; dark?: boolean }) {
   return (
@@ -31,7 +32,8 @@ export function Events() {
   const list = EVENTS.filter((e) => e.day === day);
 
   return (
-    <section id="events" className="gutter mx-auto max-w-5xl py-24">
+    <section id="events" className="gutter relative mx-auto max-w-5xl py-24">
+      <HiddenShoe n={2} className="top-16 right-4 -rotate-12 sm:right-10" />
       <SectionHead kicker={t("eventsKicker")} title={t("eventsTitle")} />
       <div className="mt-8 flex justify-center">
         <div className="relative flex rounded-full bg-white/5 p-1.5 ring-1 ring-gold/40" role="tablist">
@@ -116,10 +118,10 @@ export function Venue() {
       <SectionHead kicker={t("venueKicker")} title={t("venueName")} />
       <p className="mt-3 text-center text-lg text-ivory/80">{t("venueAddr")}</p>
       <div className="mt-6 flex justify-center">
-        <a href={MAPS_URL} target="_blank" rel="noopener" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold shadow-lg">
+        <Magnetic><a href={MAPS_URL} target="_blank" rel="noopener" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold shadow-lg">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
           {t("openMaps")}
-        </a>
+        </a></Magnetic>
       </div>
 
       {/* Drag the Jaan horse */}

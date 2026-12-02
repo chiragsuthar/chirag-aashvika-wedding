@@ -101,7 +101,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     return () => cancelAnimationFrame(id);
   }, [onDone]);
   return (
-    <motion.div className="fixed inset-0 z-[70] grid place-items-center bg-night" exit={{ y: "-100%" }} transition={{ duration: 0.9, ease: [0.7, 0, 0.2, 1] }}>
+    <motion.div className="fixed inset-0 z-[88] grid place-items-center bg-night" exit={{ y: "-100%" }} transition={{ duration: 0.9, ease: [0.7, 0, 0.2, 1] }}>
       <div className="relative grid place-items-center">
         <Mandala className="h-72 w-72 opacity-90" spin={12} />
         <img src={art("ganesh")} alt="" className="absolute h-20 w-20 rounded-full bg-ivory p-2" />

@@ -7,6 +7,7 @@ import { Events, Venue } from "./components/Plan";
 import { FunCorner } from "./components/Fun";
 import { Family, Footer, Kids, Rsvp } from "./components/People";
 import { BaraatButton, MandapScroll, Preloader } from "./components/Magic";
+import { ShoeBadge, ThemePicker } from "./components/Extras";
 
 function wasOpened() {
   try { return sessionStorage.getItem("ca-open") === "1"; } catch { return false; }
@@ -56,6 +57,12 @@ export default function App() {
       <Footer />
       <Cursor />
       {open && <BaraatButton />}
+      {open && (
+        <div className="fixed bottom-[calc(16px+env(safe-area-inset-bottom))] left-[max(16px,env(safe-area-inset-left))] z-[75] flex flex-col-reverse items-start gap-3">
+          <ThemePicker />
+          <ShoeBadge />
+        </div>
+      )}
     </>
   );
 }
