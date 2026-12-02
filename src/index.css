@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Direction: midnight-emerald night of a Gujarati wedding — ivory paper cards, gold foil,
+   marigold + rani pink accents, oversized kinetic type, bento "fun corner". */
+@theme {
+  --color-night: #072620;
+  --color-emerald: #0e4a3f;
+  --color-emerald-2: #16594c;
+  --color-ivory: #fffaf0;
+  --color-paper: #f7f0e1;
+  --color-ink: #12352e;
+  --color-ink-2: #4c675f;
+  --color-gold: #d4a24c;
+  --color-gold-hi: #f3d488;
+  --color-maroon: #8a1538;
+  --color-marigold: #f29d38;
+  --color-rani: #e0457b;
+  --color-leaf: #7fbf9f;
+
+  --font-display: var(--fd);
+  --font-body: var(--fb);
+  --font-verse: var(--fv);
+  --font-latin: "Fraunces", Georgia, serif;
+  --font-ui: "Manrope", system-ui, sans-serif;
+}
+
+:root {
+  --fd: "Baloo Bhai 2", "Baloo 2", system-ui, sans-serif;
+  --fb: "Hind Vadodara", "Hind", system-ui, sans-serif;
+  --fv: "Hind Vadodara", "Hind", system-ui, sans-serif;
+  --gold-grad: linear-gradient(100deg, #8a5a12 0%, #c99439 28%, #f6d98c 50%, #c99439 72%, #8a5a12 100%);
+  --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e4a3f'/%3E%3Cpath d='M8 1.5 14.5 8 8 14.5 1.5 8Z' fill='none' stroke='%23d8ad5a' stroke-width='1.1'/%3E%3Cpath d='M8 5.2 10.8 8 8 10.8 5.2 8Z' fill='%23d8ad5a'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+html[lang="hi"] { --fd: "Baloo 2", system-ui, sans-serif; --fb: "Hind", system-ui, sans-serif; --fv: "Tiro Devanagari Hindi", "Hind", serif; }
+html[lang="en"] { --fd: "Fraunces", Georgia, serif; --fb: "Manrope", system-ui, sans-serif; --fv: "Fraunces", Georgia, serif; }
+
+html { scroll-padding-top: 80px; overflow-x: clip; }
+body, main { overflow-x: clip; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px 600px at 85% -10%, rgb(224 69 123 / .14), transparent 60%),
+    radial-gradient(900px 700px at 0% 20%, rgb(242 157 56 / .10), transparent 60%),
+    var(--color-night);
+  color: var(--color-ivory);
+  font-family: var(--fb);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+/* film grain */
+body::after {
+  content: ""; position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain { 0%{transform:translate(0,0)} 50%{transform:translate(-3%,2%)} 100%{transform:translate(2%,-3%)} }
+
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.gold-text { background: var(--gold-grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
+@keyframes shine { to { background-position: -200% 0; } }
+.diamond-band { background: var(--diamond) repeat; }
+.lang-en-italic:is(html[lang="en"] *) { font-style: italic; }
+.kicker { font-family: var(--font-ui); font-size: .78rem; letter-spacing: .22em; text-transform: uppercase; }
+html:not([lang="en"]) .kicker { letter-spacing: .06em; text-transform: none; font-family: var(--fb); font-size: .95rem; }
+
+.paper {
+  background: radial-gradient(120% 90% at 50% 0%, #fffdf7, var(--color-paper));
+  color: var(--color-ink);
+}
+.paper-frame { position: relative; }
+.paper-frame::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgb(212 162 76 / .55); border-radius: inherit; pointer-events: none; }
+
+.marquee { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.btn-gold { background: var(--gold-grad); background-size: 200% 100%; color: #3a2706; transition: background-position .6s, transform .2s; }
+.btn-gold:hover { background-position: 100% 0; }
+
+:focus-visible { outline: 2px solid var(--color-gold-hi); outline-offset: 3px; border-radius: 8px; }
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
