@@ -6,6 +6,7 @@ import { burst, shower } from "../fx";
 import { art } from "./Icons";
 import { Lanterns, Mandala, Toran } from "./Magic";
 import { HiddenShoe } from "./Extras";
+import { HeroPhoto } from "./Photos";
 
 function useCountdown() {
   const [now, setNow] = useState(Date.now());
@@ -85,6 +86,8 @@ export function Hero() {
           <span className="hidden h-1.5 w-1.5 rounded-full bg-gold sm:block" />
           <span>{t("heroPlace")}</span>
         </div>
+
+        <HeroPhoto />
 
         {/* Countdown */}
         <div className="mx-auto mt-10 max-w-2xl rounded-[2rem] border border-gold/40 bg-white/[.04] p-5 backdrop-blur-sm sm:p-7">

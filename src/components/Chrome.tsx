@@ -72,7 +72,7 @@ export function Gate({ onOpen }: { onOpen: () => void }) {
   );
 }
 
-const NAV = [["invite", "navInvite"], ["events", "navEvents"], ["fun", "navFun"], ["venue", "navVenue"], ["rsvp", "navRsvp"]] as const;
+const NAV = [["story", "navStory"], ["invite", "navInvite"], ["events", "navEvents"], ["fun", "navFun"], ["venue", "navVenue"], ["rsvp", "navRsvp"]] as const;
 
 export function Header() {
   const { t } = useI18n();

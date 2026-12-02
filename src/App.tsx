@@ -8,6 +8,7 @@ import { FunCorner } from "./components/Fun";
 import { Family, Footer, Kids, Rsvp } from "./components/People";
 import { BaraatButton, MandapScroll, Preloader } from "./components/Magic";
 import { ShoeBadge, ThemePicker } from "./components/Extras";
+import { Story } from "./components/Photos";
 
 function wasOpened() {
   try { return sessionStorage.getItem("ca-open") === "1"; } catch { return false; }
@@ -46,6 +47,7 @@ export default function App() {
         <Hero />
         <Marquee />
         <Letter />
+        <Story />
         <MandapScroll />
         <Events />
         <FunCorner />

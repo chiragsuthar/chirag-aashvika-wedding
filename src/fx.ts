@@ -50,6 +50,16 @@ export function modakRain(x: number, y: number) {
   });
 }
 
+let heart: confetti.Shape | undefined;
+export function hearts(x: number, y: number) {
+  if (reduced()) return;
+  try { heart ??= confetti.shapeFromText({ text: "💖", scalar: 2.4 }); } catch { /* older browsers */ }
+  confetti({
+    particleCount: 26, spread: 100, startVelocity: 30, gravity: 0.5, ticks: 200, scalar: 2,
+    origin: { x: x / innerWidth, y: y / innerHeight }, shapes: heart ? [heart] : ["circle"], colors: ["#ff5d8f"], zIndex: 80,
+  });
+}
+
 /* ---------- Dhol: synthesised with Web Audio ---------- */
 let ac: AudioContext | null = null;
 function ctx() {

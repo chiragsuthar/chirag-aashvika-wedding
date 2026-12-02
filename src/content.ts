@@ -37,6 +37,7 @@ export const T = {
   cMins: ["મિનિટ", "मिनट", "min"],
   cSecs: ["સેકન્ડ", "सेकंड", "sec"],
   countDone: ["લગ્ન સંપન્ન! નવદંપતીને આશીર્વાદ આપો", "विवाह संपन्न! नवदंपति को आशीर्वाद दें", "They're married! Send your blessings"],
+  navStory: ["જોડી", "जोड़ी", "Us"],
   navInvite: ["આમંત્રણ", "निमंत्रण", "Invite"],
   navEvents: ["પ્રસંગો", "कार्यक्रम", "Events"],
   navFun: ["મસ્તી", "मस्ती", "Fun"],
@@ -177,6 +178,12 @@ export const T = {
   mehndiDesc: ["આંગળીથી મહેંદી ડિઝાઇન બનાવો. એમાં ચિરાગનું નામ છુપાવો તો બોનસ!", "उँगली से मेहंदी डिज़ाइन बनाइए। उसमें चिराग का नाम छुपाएँ तो बोनस!", "Draw a mehndi design with your finger. Bonus points for hiding Chirag's name in it!"],
   mehndiAuto: ["ઓટો ડિઝાઇન", "ऑटो डिज़ाइन", "Auto design"],
   mehndiClear: ["ધોઈ નાખો", "धो डालो", "Wash off"],
+  saveDate: ["તારીખ યાદ રાખજો · ૨૪.૦૧.૨૦૨૭ · ", "तारीख़ याद रखिए · २४.०१.२०२७ · ", "SAVE THE DATE · 24.01.2027 · "],
+  storyKicker: ["અમારી જોડી", "हमारी जोड़ी", "The two of us"],
+  storyTitle: ["એકબીજા માટે બનેલા", "एक-दूजे के लिए", "Made for each other"],
+  storyHint: ["ફોટા ખેંચીને ફેરવો. બે વાર ટૅપ કરો તો પ્રેમ વરસશે!", "फ़ोटो खींचकर घुमाइए। दो बार टैप करें तो प्यार बरसेगा!", "Drag the photos around. Double-tap one for a shower of love!"],
+  cap1: ["અમદાવાદ · રાત્રે ૧૦:૦૭", "अहमदाबाद · रात १०:०७", "Ahmedabad · 10:07 PM"],
+  cap2: ["હંમેશાં સાથે", "हमेशा साथ", "Always together"],
   madeWith: ["પ્રેમથી બનાવેલ · ચિરાગ ♥ આશ્વિકા", "प्रेम से बनाया · चिराग ♥ आश्विका", "Made with love · Chirag ♥ Aashvika"],
 } as const satisfies Record<string, Tri>;
 export type TKey = keyof typeof T;
