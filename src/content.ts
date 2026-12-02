@@ -203,6 +203,7 @@ export const KUNDLI_STEPS: Tri[] = [
 ];
 
 export const THEMES: { id: string; name: Tri; swatch: [string, string] }[] = [
+  { id: "gulab", name: ["ગુલાબી સવાર", "गुलाबी सुबह", "Ivory & rose"], swatch: ["#fff6ee", "#e0457b"] },
   { id: "panna", name: ["પન્ના", "पन्ना", "Emerald"], swatch: ["#0e4a3f", "#d4a24c"] },
   { id: "rani", name: ["રાણી ગુલાબી", "रानी गुलाबी", "Rani pink"], swatch: ["#7d1a4c", "#ffb347"] },
   { id: "haldi", name: ["હલ્દી", "हल्दी", "Haldi"], swatch: ["#a85a0b", "#ffd166"] },

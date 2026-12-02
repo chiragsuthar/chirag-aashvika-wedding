@@ -104,11 +104,11 @@ export function Preloader({ onDone }: { onDone: () => void }) {
     <motion.div className="fixed inset-0 z-[88] grid place-items-center bg-night" exit={{ y: "-100%" }} transition={{ duration: 0.9, ease: [0.7, 0, 0.2, 1] }}>
       <div className="relative grid place-items-center">
         <Mandala className="h-72 w-72 opacity-90" spin={12} />
-        <img src={art("ganesh")} alt="" className="absolute h-20 w-20 rounded-full bg-ivory p-2" />
+        <img src={art("ganesh")} alt="" className="absolute h-20 w-20 rounded-full bg-cream p-2" />
       </div>
       <div className="absolute bottom-[12vh] text-center">
         <div className="font-latin gold-text text-6xl font-semibold tabular-nums">{d(n)}</div>
-        <p className="mt-2 text-sm text-ivory/70">{t("loading")}</p>
+        <p className="mt-2 text-sm text-fg/70">{t("loading")}</p>
       </div>
     </motion.div>
   );
@@ -181,11 +181,11 @@ export function MandapScroll() {
           <defs><radialGradient id="fireglow"><stop offset="0" stopColor="rgba(255,190,80,.5)" /><stop offset="1" stopColor="rgba(255,190,80,0)" /></radialGradient></defs>
         </motion.svg>
         <div className="relative mt-6 h-[clamp(3rem,10vw,7rem)] w-full">
-          {line("mandap1", o1, y1, "text-ivory")}
+          {line("mandap1", o1, y1, "text-fg")}
           {line("mandap2", o2, y2, "gold-text")}
           {line("mandap3", o3, y3, "text-rani")}
         </div>
-        <motion.p style={{ opacity: useTransform(scrollYProgress, [0, 0.1], [1, 0]) }} className="absolute bottom-8 text-sm text-ivory/60">{t("mandapHint")} ↓</motion.p>
+        <motion.p style={{ opacity: useTransform(scrollYProgress, [0, 0.1], [1, 0]) }} className="absolute bottom-8 text-sm text-fg/60">{t("mandapHint")} ↓</motion.p>
       </div>
     </section>
   );

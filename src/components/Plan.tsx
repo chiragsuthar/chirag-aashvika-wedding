@@ -12,7 +12,7 @@ export function SectionHead({ kicker, title, dark = true }: { kicker: string; ti
       <motion.p initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
         className={`kicker ${dark ? "text-marigold" : "text-maroon"}`}>{kicker}</motion.p>
       <h2 aria-label={title}
-        className={`font-display lang-en-italic mt-2 flex flex-wrap justify-center gap-x-[0.28em] text-[clamp(2.4rem,7vw,4.6rem)] leading-[1.1] font-bold ${dark ? "text-ivory" : "text-ink"}`}>
+        className={`font-display lang-en-italic mt-2 flex flex-wrap justify-center gap-x-[0.28em] text-[clamp(2.4rem,7vw,4.6rem)] leading-[1.1] font-bold ${dark ? "text-fg" : "text-ink"}`}>
         {title.split(" ").map((w, i) => (
           <span key={i} aria-hidden className="inline-block overflow-hidden pb-1">
             <motion.span className="inline-block" initial={{ y: "105%", rotate: 6 }} whileInView={{ y: 0, rotate: 0 }} viewport={{ once: true }}
@@ -36,17 +36,17 @@ export function Events() {
       <HiddenShoe n={2} className="top-16 right-4 -rotate-12 sm:right-10" />
       <SectionHead kicker={t("eventsKicker")} title={t("eventsTitle")} />
       <div className="mt-8 flex justify-center">
-        <div className="relative flex rounded-full bg-white/5 p-1.5 ring-1 ring-gold/40" role="tablist">
+        <div className="relative flex rounded-full bg-fg/5 p-1.5 ring-1 ring-gold/40" role="tablist">
           {([1, 2] as const).map((n) => (
             <button key={n} role="tab" aria-selected={day === n} type="button" onClick={() => setDay(n)}
-              className={`relative cursor-pointer rounded-full px-6 py-2.5 font-semibold transition-colors ${day === n ? "text-white" : "text-ivory/70 hover:text-ivory"}`}>
+              className={`relative cursor-pointer rounded-full px-6 py-2.5 font-semibold transition-colors ${day === n ? "text-white" : "text-fg/70 hover:text-fg"}`}>
               {day === n && <motion.span layoutId="daypill" className="absolute inset-0 -z-10 rounded-full bg-maroon shadow-lg" transition={{ type: "spring", stiffness: 400, damping: 32 }} />}
               <span className="relative">{p(DAYS[n].tab)}</span>
             </button>
           ))}
         </div>
       </div>
-      <p className="mt-4 text-center text-sm text-gold-hi/90">{p(DAYS[day].full)}</p>
+      <p className="mt-4 text-center text-sm text-accent/90">{p(DAYS[day].full)}</p>
 
       {/* Sticky stacking cards */}
       <div className="mt-10 grid gap-6" key={day}>
@@ -79,7 +79,7 @@ export function Events() {
                   </details>
                 )}
                 <a target="_blank" rel="noopener" href={gcalUrl(`${title} · ${t("groom")} & ${t("bride")}`, st, e.dur, e.loc, p(e.x))}
-                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-1.5 text-sm font-semibold transition hover:border-ink hover:bg-ink hover:text-ivory">
+                  className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-1.5 text-sm font-semibold transition hover:border-ink hover:bg-ink hover:text-fg">
                   + {t("addCal")}
                 </a>
               </div>
@@ -116,7 +116,7 @@ export function Venue() {
   return (
     <section id="venue" className="gutter mx-auto max-w-5xl py-24">
       <SectionHead kicker={t("venueKicker")} title={t("venueName")} />
-      <p className="mt-3 text-center text-lg text-ivory/80">{t("venueAddr")}</p>
+      <p className="mt-3 text-center text-lg text-fg/80">{t("venueAddr")}</p>
       <div className="mt-6 flex justify-center">
         <Magnetic><a href={MAPS_URL} target="_blank" rel="noopener" className="btn-gold inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold shadow-lg">
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
@@ -125,22 +125,22 @@ export function Venue() {
       </div>
 
       {/* Drag the Jaan horse */}
-      <div className="mt-14 rounded-[2rem] border border-gold/40 bg-white/[.04] p-6 sm:p-8">
-        <div className="mb-3 flex justify-between text-sm font-semibold text-gold-hi">
+      <div className="mt-14 rounded-[2rem] border border-gold/40 bg-fg/[.04] p-6 sm:p-8">
+        <div className="mb-3 flex justify-between text-sm font-semibold text-accent">
           <span>{t("jaanFrom")}</span><span>{t("jaanTo")}</span>
         </div>
         <div ref={track} className="relative h-16 rounded-full bg-night/60 ring-1 ring-gold/30">
           <div className="absolute inset-y-[30px] right-6 left-6 border-t-2 border-dashed border-gold/40" />
           <motion.div className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-marigold/30 to-rani/40" style={{ width: progress }} />
-          <img src={art("garba")} alt="" className="absolute top-1.5 right-3 h-13 opacity-60 invert" />
+          <img src={art("garba")} alt="" className="absolute top-1.5 right-3 h-13 opacity-60 dark-invert" />
           <motion.button type="button" aria-label="Drag the horse" drag="x" dragConstraints={{ left: 0, right: max }} dragElastic={0.05} dragMomentum={false}
             style={{ x }} onDragEnd={end} whileTap={{ scale: 1.15 }} animate={arrived ? { y: [0, -8, 0] } : { rotate: [0, -6, 0, 6, 0] }}
             transition={{ duration: arrived ? 0.5 : 1.2, repeat: Infinity }}
-            className="absolute top-0 left-0 grid h-16 w-16 cursor-grab place-items-center rounded-full bg-ivory text-maroon shadow-xl active:cursor-grabbing">
+            className="absolute top-0 left-0 grid h-16 w-16 cursor-grab place-items-center rounded-full bg-cream text-maroon shadow-xl active:cursor-grabbing">
             <Horse className="h-11 w-11" color="#8a1538" />
           </motion.button>
         </div>
-        <p className="mt-4 text-center text-ivory/80">{arrived ? <b className="text-gold-hi">{t("horseDone")}</b> : t("jaanNote")}</p>
+        <p className="mt-4 text-center text-fg/80">{arrived ? <b className="text-accent">{t("horseDone")}</b> : t("jaanNote")}</p>
       </div>
     </section>
   );

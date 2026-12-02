@@ -15,7 +15,7 @@ function useToast() {
     <AnimatePresence>
       {msg && (
         <motion.div role="status" initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }}
-          className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] left-1/2 z-[95] -translate-x-1/2 rounded-full bg-ivory px-5 py-2.5 font-semibold text-ink shadow-2xl">
+          className="fixed bottom-[calc(20px+env(safe-area-inset-bottom))] left-1/2 z-[95] -translate-x-1/2 rounded-full bg-cream px-5 py-2.5 font-semibold text-ink shadow-2xl">
           {msg}
         </motion.div>
       )}
@@ -37,7 +37,7 @@ export function Kids() {
         {VERSE.map((line, i) => (
           <motion.p key={i} initial={{ opacity: 0, y: 30, filter: "blur(6px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             viewport={{ once: true }} transition={{ delay: i * 0.25, duration: 0.7 }}
-            className="font-verse lang-en-italic text-[clamp(1.4rem,4vw,2.3rem)] leading-snug text-ivory">{p(line)}</motion.p>
+            className="font-verse lang-en-italic text-[clamp(1.4rem,4vw,2.3rem)] leading-snug text-fg">{p(line)}</motion.p>
         ))}
       </div>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
@@ -45,7 +45,7 @@ export function Kids() {
           <motion.button key={k[2]} type="button" onClick={(e) => burst(e.clientX, e.clientY, 30)}
             initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.6 + i * 0.07, type: "spring" }}
             whileHover={{ y: -4, rotate: i % 2 ? 4 : -4 }}
-            className="font-display cursor-pointer rounded-full bg-ivory px-5 py-1.5 text-lg font-bold text-maroon shadow-lg">{p(k)}</motion.button>
+            className="font-display cursor-pointer rounded-full bg-cream px-5 py-1.5 text-lg font-bold text-maroon shadow-lg">{p(k)}</motion.button>
         ))}
       </div>
     </section>
@@ -150,7 +150,7 @@ export function Rsvp() {
                   <div className="flex flex-wrap gap-2">
                     {([[d1, setD1, "day1Opt"], [d2, setD2, "day2Opt"]] as const).map(([v, set, k]) => (
                       <button key={k} type="button" aria-pressed={v} onClick={() => set(!v)}
-                        className={`cursor-pointer rounded-full border px-4 py-2 font-semibold transition ${v ? "border-emerald bg-emerald text-ivory" : "border-ink/20 bg-white text-ink-2"}`}>
+                        className={`cursor-pointer rounded-full border px-4 py-2 font-semibold transition ${v ? "border-emerald bg-emerald text-fg" : "border-ink/20 bg-white text-ink-2"}`}>
                         {v ? "✓ " : ""}{t(k)}
                       </button>
                     ))}
@@ -196,23 +196,23 @@ export function Footer() {
   const toast = useToast();
   return (
     <footer className="gutter mx-auto max-w-5xl pt-10 pb-[calc(40px+env(safe-area-inset-bottom))]">
-      <div className="grid items-center gap-8 rounded-[2rem] border border-gold/40 bg-white/[.04] p-8 md:grid-cols-[1fr_auto]">
+      <div className="grid items-center gap-8 rounded-[2rem] border border-gold/40 bg-fg/[.04] p-8 md:grid-cols-[1fr_auto]">
         <div className="min-w-0 text-center md:text-left">
           <p className="kicker text-marigold">{t("hostTitle")}</p>
-          <p className="font-display mt-3 text-2xl font-semibold text-gold-hi">{t("host1")}</p>
-          <p className="font-display text-2xl font-semibold text-gold-hi">{t("host2")}</p>
-          <p className="font-display text-2xl font-semibold text-gold-hi">{t("host3")}</p>
-          <address className="mt-3 max-w-[50ch] text-ivory/75 not-italic">{t("hostAddr")}</address>
+          <p className="font-display mt-3 text-2xl font-semibold text-accent">{t("host1")}</p>
+          <p className="font-display text-2xl font-semibold text-accent">{t("host2")}</p>
+          <p className="font-display text-2xl font-semibold text-accent">{t("host3")}</p>
+          <address className="mt-3 max-w-[50ch] text-fg/75 not-italic">{t("hostAddr")}</address>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3 md:justify-start">
             <span className="font-semibold">{t("mobile")} <span className="select-all tabular-nums">{d(PHONE_DISPLAY)}</span></span>
             <button type="button" onClick={() => copy("+91 " + PHONE_DISPLAY, () => toast.show(t("copied")), () => toast.show(t("copyFail")))}
-              className="cursor-pointer rounded-full border border-gold/50 px-4 py-1 text-sm hover:bg-white/10">{t("copy")}</button>
+              className="cursor-pointer rounded-full border border-gold/50 px-4 py-1 text-sm hover:bg-fg/10">{t("copy")}</button>
           </div>
         </div>
         <motion.img src={art("mono")} alt="Chirag & Aashvika monogram" whileHover={{ rotate: -6, scale: 1.05 }}
-          className="mx-auto w-40 rounded-[2rem] bg-ivory p-3 md:w-48" />
+          className="mx-auto w-40 rounded-[2rem] bg-cream p-3 md:w-48" />
       </div>
-      <p className="mt-8 text-center text-sm text-ivory/50">{t("madeWith")}</p>
+      <p className="mt-8 text-center text-sm text-fg/50">{t("madeWith")}</p>
       {toast.node}
     </footer>
   );

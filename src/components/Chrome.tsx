@@ -10,10 +10,10 @@ export function LangSwitch({ id, light = false }: { id: string; light?: boolean 
   const { lang, setLang } = useI18n();
   return (
     <div role="group" aria-label="Language"
-      className={`relative flex rounded-full p-1 ${light ? "bg-emerald" : "bg-black/25 ring-1 ring-gold/50 backdrop-blur"}`}>
+      className={`relative flex rounded-full p-1 ${light ? "bg-emerald on-dark" : "bg-fg/[.06] ring-1 ring-gold/50 backdrop-blur"}`}>
       {LANGS.map((l) => (
         <button key={l.code} type="button" lang={l.code} aria-pressed={lang === l.code} onClick={() => setLang(l.code)}
-          className={`relative z-10 cursor-pointer rounded-full px-3 py-1 text-sm transition-colors ${lang === l.code ? "font-semibold text-[#3a2706]" : "text-ivory/80 hover:text-gold-hi"}`}
+          className={`relative z-10 cursor-pointer rounded-full px-3 py-1 text-sm transition-colors ${lang === l.code ? "font-semibold text-[#3a2706]" : "text-fg/80 hover:text-accent"}`}
           style={{ fontFamily: l.code === "gu" ? "Hind Vadodara" : l.code === "hi" ? "Hind" : "Manrope" }}>
           {lang === l.code && (
             <motion.span layoutId={`pill-${id}`} className="btn-gold absolute inset-0 -z-10 rounded-full"
@@ -87,13 +87,13 @@ export function Header() {
   return (
     <header className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300 ${solid ? "bg-night/80 backdrop-blur-xl" : ""}`}>
       <div className="gutter mx-auto flex max-w-6xl items-center gap-4 py-3">
-        <a href="#top" className="flex items-center gap-2 font-latin text-lg font-semibold text-gold-hi">
-          <img src={art("mono")} alt="" className="h-9 w-9 rounded-full bg-ivory p-0.5" />
+        <a href="#top" className="flex items-center gap-2 font-latin text-lg font-semibold text-accent">
+          <img src={art("mono")} alt="" className="h-9 w-9 rounded-full bg-cream p-0.5" />
           <span className="hidden sm:inline">C <i>&amp;</i> A</span>
         </a>
         <nav aria-label="Sections" className="ml-auto hidden gap-1 md:flex">
           {NAV.map(([id, k]) => (
-            <a key={id} href={`#${id}`} className="rounded-full px-3 py-1.5 text-sm text-ivory/75 transition hover:bg-white/10 hover:text-gold-hi">{t(k)}</a>
+            <a key={id} href={`#${id}`} className="rounded-full px-3 py-1.5 text-sm text-fg/75 transition hover:bg-fg/10 hover:text-accent">{t(k)}</a>
           ))}
         </nav>
         <div className="ml-auto md:ml-2"><LangSwitch id="head" /></div>

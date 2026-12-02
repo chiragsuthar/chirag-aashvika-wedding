@@ -9,17 +9,17 @@ const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ================= Colour themes ================= */
 export function initTheme() {
-  let id = "panna";
-  try { const s = localStorage.getItem("ca-theme"); if (s && THEMES.some((t) => t.id === s)) id = s; } catch { /* storage blocked */ }
+  let id = "gulab";
+  try { const s = localStorage.getItem("ca-theme2"); if (s && THEMES.some((t) => t.id === s)) id = s; } catch { /* storage blocked */ }
   document.documentElement.dataset.theme = id;
   return id;
 }
-const THEME_COLOR: Record<string, string> = { panna: "#072620", rani: "#23061a", haldi: "#261102", neelam: "#050b22" };
+const THEME_COLOR: Record<string, string> = { gulab: "#fff6ee", panna: "#072620", rani: "#23061a", haldi: "#261102", neelam: "#050b22" };
 
 export function ThemePicker() {
   const { t, p } = useI18n();
   const [open, setOpen] = useState(false);
-  const [cur, setCur] = useState(() => document.documentElement.dataset.theme || "panna");
+  const [cur, setCur] = useState(() => document.documentElement.dataset.theme || "gulab");
   const apply = (id: string, x: number, y: number) => {
     const root = document.documentElement;
     const set = () => {
@@ -27,7 +27,7 @@ export function ThemePicker() {
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[id]);
       flushSync(() => setCur(id));
     };
-    try { localStorage.setItem("ca-theme", id); } catch { /* ignore */ }
+    try { localStorage.setItem("ca-theme2", id); } catch { /* ignore */ }
     const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
     if (doc.startViewTransition && !reduced()) {
       root.style.setProperty("--vt-x", `${x}px`); root.style.setProperty("--vt-y", `${y}px`);
@@ -43,12 +43,12 @@ export function ThemePicker() {
         {open && (
           <motion.div initial={{ opacity: 0, y: 10, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.9 }}
             className="absolute bottom-16 left-0 w-56 rounded-3xl bg-night/90 p-3 shadow-2xl ring-1 ring-gold/40 backdrop-blur-xl" role="menu">
-            <p className="px-2 pb-2 text-xs text-ivory/60">{t("themeTitle")}</p>
+            <p className="px-2 pb-2 text-xs text-fg/60">{t("themeTitle")}</p>
             {THEMES.map((th, i) => (
               <motion.button key={th.id} type="button" role="menuitemradio" aria-checked={cur === th.id}
                 initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }}
                 onClick={(e) => { apply(th.id, e.clientX, e.clientY); setOpen(false); }}
-                className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl px-2 py-2 text-left text-sm transition hover:bg-white/10 ${cur === th.id ? "bg-white/10 font-semibold text-gold-hi" : "text-ivory"}`}>
+                className={`flex w-full cursor-pointer items-center gap-3 rounded-2xl px-2 py-2 text-left text-sm transition hover:bg-fg/10 ${cur === th.id ? "bg-fg/10 font-semibold text-accent" : "text-fg"}`}>
                 <span className="h-7 w-7 shrink-0 rounded-full ring-2 ring-white/30" style={{ background: `conic-gradient(${th.swatch[0]} 0 60%, ${th.swatch[1]} 60% 100%)` }} />
                 {p(th.name)}
               </motion.button>
@@ -124,7 +124,7 @@ export function ShoeBadge() {
       <AnimatePresence>
         {n > 0 && (
           <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}
-            className="flex items-center gap-2 rounded-full bg-night/85 px-3 py-2 text-sm font-semibold text-gold-hi shadow-xl ring-1 ring-gold/50 backdrop-blur">
+            className="flex items-center gap-2 rounded-full bg-night/85 px-3 py-2 text-sm font-semibold text-accent shadow-xl ring-1 ring-gold/50 backdrop-blur">
             <Mojari className="h-4 w-8" /> {d(n)}/{d(TOTAL_SHOES)}
           </motion.div>
         )}
@@ -132,7 +132,7 @@ export function ShoeBadge() {
       <AnimatePresence>
         {msg && (
           <motion.div role="status" initial={{ y: 60, opacity: 0, scale: 0.9 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: 60, opacity: 0 }}
-            className="fixed inset-x-4 bottom-[calc(90px+env(safe-area-inset-bottom))] z-[95] mx-auto flex max-w-md items-center gap-3 rounded-3xl bg-ivory p-4 text-ink shadow-2xl">
+            className="fixed inset-x-4 bottom-[calc(90px+env(safe-area-inset-bottom))] z-[95] mx-auto flex max-w-md items-center gap-3 rounded-3xl bg-cream p-4 text-ink shadow-2xl">
             <Mojari className="h-8 w-16 shrink-0" />
             <p className="font-semibold">{msg}</p>
           </motion.div>

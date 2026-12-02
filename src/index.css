@@ -16,6 +16,9 @@
   --color-marigold: #f29d38;
   --color-rani: #e0457b;
   --color-leaf: #7fbf9f;
+  --color-fg: #fffaf0;
+  --color-accent: #f3d488;
+  --color-cream: #fffdf8;
 
   --font-display: var(--fd);
   --font-body: var(--fb);
@@ -34,6 +37,7 @@
   --fb: "Hind Vadodara", "Hind", system-ui, sans-serif;
   --fv: "Hind Vadodara", "Hind", system-ui, sans-serif;
   --gold-grad: linear-gradient(100deg, #8a5a12 0%, #c99439 28%, #f6d98c 50%, #c99439 72%, #8a5a12 100%);
+  --gold-text-grad: var(--gold-grad);
   --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230e4a3f'/%3E%3Cpath d='M8 1.5 14.5 8 8 14.5 1.5 8Z' fill='none' stroke='%23d8ad5a' stroke-width='1.1'/%3E%3Cpath d='M8 5.2 10.8 8 8 10.8 5.2 8Z' fill='%23d8ad5a'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
@@ -51,7 +55,7 @@ body {
     radial-gradient(900px 600px at 85% -10%, var(--glow1), transparent 60%),
     radial-gradient(900px 700px at 0% 20%, var(--glow2), transparent 60%),
     var(--color-night);
-  color: var(--color-ivory);
+  color: var(--color-fg);
   font-family: var(--fb);
   -webkit-font-smoothing: antialiased;
 }
@@ -64,6 +68,26 @@ body::after {
 @keyframes grain { 0%{transform:translate(0,0)} 50%{transform:translate(-3%,2%)} 100%{transform:translate(2%,-3%)} }
 
 /* ---------- Colour themes ---------- */
+/* Gulab: light ivory & rose (default) */
+html[data-theme="gulab"] {
+  color-scheme: light;
+  --color-night: #fff6ee; --color-cream: #fffdf8; --color-fg: #4a1026; --color-accent: #a8285c;
+  --color-emerald: #7a1033; --color-emerald-2: #a3214f; --color-maroon: #7a1033;
+  --color-rani: #e0457b; --color-marigold: #d2601a; --color-gold: #b8862f; --color-leaf: #2f7a57;
+  --color-paper: #fde8e4; --color-ink: #3d0f1f; --color-ink-2: #7a4a58;
+  --glow1: rgb(232 106 142 / .20); --glow2: rgb(201 151 63 / .16);
+  --gold-text-grad: linear-gradient(100deg, #6e430a 0%, #a8741f 30%, #d4a24c 50%, #a8741f 70%, #6e430a 100%);
+  --grad-groom: linear-gradient(100deg, #7a1033 0%, #b0336a 40%, #7a1033 60%, #b8862f 100%);
+  --grad-bride: linear-gradient(100deg, #e0457b 0%, #d2601a 35%, #b0336a 65%, #e0457b 100%);
+  --diamond: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237a1033'/%3E%3Cpath d='M8 1.5 14.5 8 8 14.5 1.5 8Z' fill='none' stroke='%23e8c36a' stroke-width='1.1'/%3E%3Cpath d='M8 5.2 10.8 8 8 10.8 5.2 8Z' fill='%23e8c36a'/%3E%3C/svg%3E");
+}
+html[data-theme="gulab"] body::after { opacity: .035; }
+html[data-theme="gulab"] .on-dark { --gold-text-grad: var(--gold-grad); }
+/* dark panels always carry light text, whatever the page theme */
+.on-dark { --color-fg: #fffaf0; --color-accent: #f3d488; color: #fffaf0; }
+/* line-art that must be light on dark backgrounds */
+html:not([data-theme="gulab"]) .dark-invert { filter: invert(1); }
+
 html[data-theme="rani"] {
   --color-night: #23061a; --color-emerald: #5c0f36; --color-emerald-2: #801a4e; --color-rani: #ffb347; --color-marigold: #ff8fb3; --color-leaf: #ffd1e0;
   --glow1: rgb(255 179 71 / .18); --glow2: rgb(255 95 150 / .18);
@@ -94,7 +118,7 @@ html:not([lang="en"]) .font-display { font-synthesis: none; font-weight: 400 !im
 .grad-bride { background-image: var(--grad-bride); animation-duration: 5s; }
 
 .gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.gold-text { background: var(--gold-grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
+.gold-text { background: var(--gold-text-grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: shine 6s linear infinite; }
 @keyframes shine { to { background-position: -200% 0; } }
 .diamond-band { background: var(--diamond) repeat; }
 .lang-en-italic:is(html[lang="en"] *) { font-style: italic; }

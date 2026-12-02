@@ -6,7 +6,7 @@ import { Hero, Letter, Marquee } from "./components/Intro";
 import { Events, Venue } from "./components/Plan";
 import { FunCorner } from "./components/Fun";
 import { Family, Footer, Kids, Rsvp } from "./components/People";
-import { BaraatButton, MandapScroll, Preloader } from "./components/Magic";
+import { BaraatButton, Preloader } from "./components/Magic";
 import { ShoeBadge, ThemePicker } from "./components/Extras";
 import { Story } from "./components/Photos";
 
@@ -48,7 +48,6 @@ export default function App() {
         <Marquee />
         <Letter />
         <Story />
-        <MandapScroll />
         <Events />
         <FunCorner />
         <Venue />

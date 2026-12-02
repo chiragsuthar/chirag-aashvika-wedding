@@ -7,11 +7,11 @@ import { art } from "./Icons";
 import { SectionHead } from "./Plan";
 import { Mehndi, Mojari } from "./Extras";
 
-function Tile({ className = "", children, tint }: { className?: string; children: ReactNode; tint: string }) {
+function Tile({ className = "", children, tint, dark = false }: { className?: string; children: ReactNode; tint: string; dark?: boolean }) {
   return (
     <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }}
       transition={{ type: "spring", stiffness: 110, damping: 18 }}
-      className={`relative flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] p-6 ring-1 ring-white/10 ${className}`}
+      className={`relative flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] p-6 ring-1 ring-white/10 ${dark ? "on-dark" : ""} ${className}`}
       style={{ background: tint }}>
       {children}
     </motion.div>
@@ -62,15 +62,15 @@ function Shield() {
     <>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 className="font-display lang-en-italic text-3xl font-bold text-gold-hi">{t("shieldTitle")}</h3>
-          <p className="mt-1 max-w-md text-ivory/80">{t("shieldDesc")}</p>
+          <h3 className="font-display lang-en-italic text-3xl font-bold text-accent">{t("shieldTitle")}</h3>
+          <p className="mt-1 max-w-md text-fg/80">{t("shieldDesc")}</p>
         </div>
         <div className="flex gap-2 text-center text-sm">
-          <div className="rounded-xl bg-black/25 px-3 py-1.5"><div className="font-latin text-2xl font-semibold text-gold-hi tabular-nums">{d(score)}</div>{t("popped")}</div>
-          <div className="rounded-xl bg-black/25 px-3 py-1.5"><div className="font-latin text-2xl font-semibold text-gold-hi tabular-nums">{d(left)}</div>{t("time")}</div>
+          <div className="rounded-xl bg-black/25 px-3 py-1.5"><div className="font-latin text-2xl font-semibold text-accent tabular-nums">{d(score)}</div>{t("popped")}</div>
+          <div className="rounded-xl bg-black/25 px-3 py-1.5"><div className="font-latin text-2xl font-semibold text-accent tabular-nums">{d(left)}</div>{t("time")}</div>
         </div>
       </div>
-      <div className="relative mt-4 min-h-80 flex-1 overflow-hidden rounded-2xl bg-night/50 ring-1 ring-gold/25">
+      <div className="relative mt-4 min-h-80 flex-1 overflow-hidden rounded-2xl bg-black/25 ring-1 ring-gold/25">
         {/* the "you" at the top that questions are trying to reach */}
         <div className="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-rani/40 to-transparent" />
         <AnimatePresence>
@@ -81,7 +81,7 @@ function Shield() {
               transition={{ top: { duration: b.dur, ease: "linear" }, rotate: { duration: b.dur }, opacity: { duration: 0.3 } }}
               onAnimationComplete={() => setBubbles((all) => all.filter((x) => x.id !== b.id))}
               style={{ left: `${b.x}%` }}
-              className="absolute max-w-[60%] cursor-pointer rounded-2xl rounded-bl-sm bg-ivory px-3 py-2 text-left text-sm font-semibold text-ink shadow-lg">
+              className="absolute max-w-[60%] cursor-pointer rounded-2xl rounded-bl-sm bg-cream px-3 py-2 text-left text-sm font-semibold text-ink shadow-lg">
               {p(QUESTIONS[b.q])}
             </motion.button>
           ))}
@@ -89,7 +89,7 @@ function Shield() {
         {state !== "play" && (
           <div className="absolute inset-0 grid place-items-center p-6 text-center">
             <div>
-              {state === "over" && <p className="font-display mb-4 text-2xl font-bold text-gold-hi">{d(score)} · {p(SHIELD_RESULT[result])}</p>}
+              {state === "over" && <p className="font-display mb-4 text-2xl font-bold text-accent">{d(score)} · {p(SHIELD_RESULT[result])}</p>}
               <motion.button type="button" onClick={begin} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
                 className="btn-gold cursor-pointer rounded-full px-8 py-3 text-lg font-bold shadow-lg">
                 {state === "over" ? t("again") : t("start")}
@@ -137,14 +137,14 @@ function Dhol() {
 
   return (
     <>
-      <h3 className="font-display lang-en-italic text-3xl font-bold text-ivory">{t("dholTitle")}</h3>
-      <p className="mt-1 text-ivory/85">{t("dholDesc")}</p>
+      <h3 className="font-display lang-en-italic text-3xl font-bold text-fg">{t("dholTitle")}</h3>
+      <p className="mt-1 text-fg/85">{t("dholDesc")}</p>
       <div className="flex flex-1 flex-col items-center justify-center gap-4 py-6">
         <motion.img src={art("garba")} alt="" className="h-28 invert"
           animate={dancing ? { y: [0, -14, 0], rotate: [-6, 6, -6] } : {}}
           transition={{ duration: speed, repeat: Infinity, ease: "easeInOut" }} />
         <motion.button type="button" onPointerDown={hitDhol} whileTap={{ scale: 0.88, rotate: -6 }}
-          className="grid h-36 w-36 cursor-pointer place-items-center rounded-full bg-ivory shadow-[0_0_0_8px_rgba(255,255,255,.15),0_20px_40px_-10px_rgba(0,0,0,.6)]" aria-label={t("dholTitle")}>
+          className="grid h-36 w-36 cursor-pointer place-items-center rounded-full bg-cream shadow-[0_0_0_8px_rgba(255,255,255,.15),0_20px_40px_-10px_rgba(0,0,0,.6)]" aria-label={t("dholTitle")}>
           <img src={art("dhol")} alt="" className="h-24 w-24" draggable={false} />
         </motion.button>
         <div className="font-latin text-4xl font-semibold text-white tabular-nums">{d(beats)} <span className="font-body text-base font-normal opacity-80">{t("beats")}</span></div>
@@ -187,7 +187,7 @@ function GuestType() {
         </AnimatePresence>
       </div>
       <motion.button type="button" onClick={spin} disabled={spinning} whileTap={{ scale: 0.95 }}
-        className="mt-4 cursor-pointer self-start rounded-full bg-ink px-6 py-2.5 font-semibold text-ivory disabled:opacity-60">
+        className="mt-4 cursor-pointer self-start rounded-full bg-ink px-6 py-2.5 font-semibold text-fg disabled:opacity-60">
         🎰 {idx === null ? t("guestBtn") : t("guestAgain")}
       </motion.button>
     </>
@@ -251,12 +251,12 @@ function Kundli() {
   return (
     <div className="grid items-center gap-6 md:grid-cols-[1fr_auto]">
       <div className="min-w-0">
-        <h3 className="font-display lang-en-italic text-3xl font-bold text-gold-hi">{t("kundliTitle")}</h3>
-        <p className="mt-1 text-ivory/80">{t("kundliDesc")}</p>
+        <h3 className="font-display lang-en-italic text-3xl font-bold text-accent">{t("kundliTitle")}</h3>
+        <p className="mt-1 text-fg/80">{t("kundliDesc")}</p>
         <div className="mt-4 min-h-14">
           <AnimatePresence mode="wait">
             <motion.p key={phase + step} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-              className={phase === "done" ? "font-display text-2xl font-bold text-gold-hi" : "text-ivory/90"}>
+              className={phase === "done" ? "font-display text-2xl font-bold text-accent" : "text-fg/90"}>
               {phase === "spin" ? p(KUNDLI_STEPS[step]) : phase === "done" ? t("kundliResult") : ""}
             </motion.p>
           </AnimatePresence>
@@ -275,7 +275,7 @@ function Kundli() {
           </g>
           <circle cx="100" cy="105" r="8" fill="#f3d488" />
         </svg>
-        <div className="-mt-2 text-center"><span className="font-latin text-4xl font-semibold text-gold-hi tabular-nums">{d(score)}</span><span className="text-ivory/70"> / {d(36)} {t("gunas")}</span></div>
+        <div className="-mt-2 text-center"><span className="font-latin text-4xl font-semibold text-accent tabular-nums">{d(score)}</span><span className="text-fg/70"> / {d(36)} {t("gunas")}</span></div>
       </div>
     </div>
   );
@@ -287,15 +287,15 @@ export function FunCorner() {
     <section id="fun" className="gutter mx-auto max-w-6xl py-24">
       <SectionHead kicker={t("funKicker")} title={t("funTitle")} />
       <motion.p initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-        className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3 rounded-full bg-white/[.06] px-5 py-2.5 text-sm text-ivory/90 ring-1 ring-gold/40">
+        className="mx-auto mt-6 flex w-fit max-w-full items-center gap-3 rounded-full bg-fg/[.06] px-5 py-2.5 text-sm text-fg/90 ring-1 ring-gold/40">
         <Mojari className="h-5 w-10 shrink-0" />{t("shoeHint")}
       </motion.p>
       <div className="mt-10 grid gap-5 md:grid-cols-3">
-        <Tile className="md:col-span-2 md:row-span-2" tint="linear-gradient(150deg,var(--color-emerald-2),var(--color-night))"><Shield /></Tile>
-        <Tile className="md:row-span-2" tint="linear-gradient(160deg,#e0457b,#a3123f)"><Dhol /></Tile>
+        <Tile dark className="md:col-span-2 md:row-span-2" tint="linear-gradient(150deg,var(--color-emerald-2),var(--color-emerald) 55%,color-mix(in srgb,var(--color-emerald) 70%,black))"><Shield /></Tile>
+        <Tile dark className="md:row-span-2" tint="linear-gradient(160deg,#e0457b,#a3123f)"><Dhol /></Tile>
         <Tile className="md:col-span-2" tint="linear-gradient(140deg,#f3d488,#f29d38)"><GuestType /></Tile>
         <Tile tint="linear-gradient(160deg,#fffaf0,#f7e3c0)"><Modak /></Tile>
-        <Tile className="md:col-span-2" tint="radial-gradient(120% 140% at 100% 0%,#3b1a5c,#1a1033 60%,#0b0a1f)"><Kundli /></Tile>
+        <Tile dark className="md:col-span-2" tint="radial-gradient(120% 140% at 100% 0%,#3b1a5c,#1a1033 60%,#0b0a1f)"><Kundli /></Tile>
         <Tile tint="linear-gradient(160deg,#fff4e6,#f7d9b8)"><Mehndi /></Tile>
       </div>
     </section>

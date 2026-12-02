@@ -46,8 +46,8 @@ export function Hero() {
     <section ref={ref} id="top" className="relative overflow-hidden pt-28 pb-20">
       <Lanterns />
       <Toran className="absolute top-14 left-0 h-20 opacity-95 sm:h-28" />
-      <motion.img style={{ y: yVine }} src={art("vines")} alt="" className="pointer-events-none absolute top-0 left-0 w-56 opacity-25 invert sm:w-80" />
-      <motion.img style={{ y: yVine }} src={art("vines")} alt="" className="pointer-events-none absolute top-0 right-0 w-56 -scale-x-100 opacity-25 invert sm:w-80" />
+      <motion.img style={{ y: yVine }} src={art("vines")} alt="" className="pointer-events-none absolute top-0 left-0 w-56 opacity-25 dark-invert sm:w-80" />
+      <motion.img style={{ y: yVine }} src={art("vines")} alt="" className="pointer-events-none absolute top-0 right-0 w-56 -scale-x-100 opacity-25 dark-invert sm:w-80" />
 
       <motion.div style={{ y: yTitle }} className="gutter relative mx-auto max-w-6xl pt-16 text-center">
         <div className="pointer-events-none absolute top-[-130px] left-1/2 w-[min(560px,130vw)] -translate-x-1/2 opacity-35">
@@ -55,10 +55,10 @@ export function Hero() {
         </div>
         <motion.button type="button" aria-label="Shri Ganesh" onClick={(e) => burst(e.clientX, e.clientY, 40)}
           initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-          className="mx-auto block cursor-pointer rounded-full bg-ivory p-3 shadow-[0_0_0_6px_rgba(212,162,76,.35),0_0_60px_rgba(243,212,136,.35)]">
+          className="mx-auto block cursor-pointer rounded-full bg-cream p-3 shadow-[0_0_0_6px_rgba(212,162,76,.35),0_0_60px_rgba(243,212,136,.35)]">
           <img src={art("ganesh")} alt="" className="h-20 w-20" />
         </motion.button>
-        <p className="mt-4 text-sm text-gold-hi/80">{t("mantra")}</p>
+        <p className="mt-4 text-sm text-accent/80">{t("mantra")}</p>
         <motion.p initial={{ opacity: 0, letterSpacing: "0.6em" }} animate={{ opacity: 1, letterSpacing: "0.04em" }} transition={{ duration: 1.2, delay: 0.3 }}
           className="font-display lang-en-italic gold-text mt-2 text-3xl font-bold sm:text-4xl">{t("shubh")}</motion.p>
 
@@ -79,10 +79,10 @@ export function Hero() {
             </span>
           ))}
         </h1>
-        <p className="mt-3 text-sm text-ivory/60">{t("tapNames")}</p>
+        <p className="mt-3 text-sm text-fg/60">{t("tapNames")}</p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-lg text-ivory/90">
-          <span className="font-semibold text-gold-hi">{t("heroDate")}</span>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-lg text-fg/90">
+          <span className="font-semibold text-accent">{t("heroDate")}</span>
           <span className="hidden h-1.5 w-1.5 rounded-full bg-gold sm:block" />
           <span>{t("heroPlace")}</span>
         </div>
@@ -90,30 +90,30 @@ export function Hero() {
         <HeroPhoto />
 
         {/* Countdown */}
-        <div className="mx-auto mt-10 max-w-2xl rounded-[2rem] border border-gold/40 bg-white/[.04] p-5 backdrop-blur-sm sm:p-7">
+        <div className="mx-auto mt-10 max-w-2xl rounded-[2rem] border border-gold/40 bg-fg/[.04] p-5 backdrop-blur-sm sm:p-7">
           {c.done ? (
-            <p className="font-display text-2xl text-gold-hi">{t("countDone")}</p>
+            <p className="font-display text-2xl text-accent">{t("countDone")}</p>
           ) : (
             <>
               <div className="grid grid-cols-4 gap-2 sm:gap-4">
                 {cells.map(([v, l]) => (
-                  <div key={l} className="rounded-2xl bg-gradient-to-b from-emerald-2 to-emerald px-1 py-3 ring-1 ring-gold/40">
-                    <div className="font-latin text-[clamp(1.8rem,7vw,3.2rem)] leading-none font-semibold text-gold-hi"><Flip value={v} /></div>
-                    <div className="mt-1 text-xs text-ivory/70 sm:text-sm">{l}</div>
+                  <div key={l} className="on-dark rounded-2xl bg-gradient-to-b from-emerald-2 to-emerald px-1 py-3 ring-1 ring-gold/40">
+                    <div className="font-latin text-[clamp(1.8rem,7vw,3.2rem)] leading-none font-semibold text-accent"><Flip value={v} /></div>
+                    <div className="mt-1 text-xs text-fg/70 sm:text-sm">{l}</div>
                   </div>
                 ))}
               </div>
               <div className="relative mt-4 h-7 overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.p key={joke} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -20, opacity: 0 }}
-                    className="text-ivory/80">{p(COUNT_JOKES[joke])}</motion.p>
+                    className="text-fg/80">{p(COUNT_JOKES[joke])}</motion.p>
                 </AnimatePresence>
               </div>
             </>
           )}
         </div>
 
-        <motion.a href="#invite" className="mt-10 inline-flex flex-col items-center gap-1 text-sm text-ivory/60"
+        <motion.a href="#invite" className="mt-10 inline-flex flex-col items-center gap-1 text-sm text-fg/60"
           animate={{ y: [0, 8, 0] }} transition={{ duration: 2, repeat: Infinity }}>
           {t("scroll")}<span aria-hidden className="text-gold">↓</span>
         </motion.a>
@@ -131,10 +131,10 @@ export function Marquee() {
   const row = [...items, ...items];
   return (
     <div className="overflow-hidden py-6">
-    <div className="relative -mx-4 -rotate-2 overflow-hidden border-y border-gold/50 bg-emerald py-4 shadow-2xl" aria-hidden onClick={() => shower(1200)}>
+    <div className="on-dark relative -mx-4 -rotate-2 overflow-hidden border-y border-gold/50 bg-emerald py-4 shadow-2xl" aria-hidden onClick={() => shower(1200)}>
       <motion.div style={{ skewX: skew }}><div className="marquee gap-10 whitespace-nowrap">
         {row.map((s, i) => (
-          <span key={i} className="font-display flex items-center gap-10 text-2xl font-semibold text-gold-hi sm:text-3xl">
+          <span key={i} className="font-display flex items-center gap-10 text-2xl font-semibold text-accent sm:text-3xl">
             {s}<span className="text-marigold">✿</span>
           </span>
         ))}

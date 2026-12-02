@@ -37,7 +37,7 @@ export function HeroPhoto() {
       className="relative mx-auto mt-10 w-[min(380px,78vw)]">
       <div className="absolute -inset-6 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(243_212_136/.35),transparent)] blur-2xl" />
       <div className="rounded-t-[999px] rounded-b-[2rem] p-[6px] shadow-[0_30px_70px_-25px_rgba(0,0,0,.8)]" style={{ background: "var(--gold-grad)" }}>
-        <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[1.6rem] border-4 border-ivory">
+        <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[1.6rem] border-4 border-cream">
           <motion.img src={photo("couple-portrait")} alt="Chirag and Aashvika" style={{ scale, y }}
             onDoubleClick={(e) => hearts(e.clientX, e.clientY)}
             className="aspect-[3/4] w-full object-cover object-[50%_25%]" draggable={false} />
@@ -75,7 +75,7 @@ export function Story() {
   return (
     <section id="story" className="gutter mx-auto max-w-5xl py-24">
       <SectionHead kicker={t("storyKicker")} title={t("storyTitle")} />
-      <p className="mt-4 text-center text-ivory/70">{t("storyHint")}</p>
+      <p className="mt-4 text-center text-fg/70">{t("storyHint")}</p>
       <div ref={stage} className="relative mx-auto mt-10 h-[620px] max-w-4xl sm:h-[600px]">
         {/* soft spotlight */}
         <div className="absolute inset-0 rounded-[3rem] bg-[radial-gradient(60%_60%_at_50%_45%,rgb(243_212_136/.12),transparent)]" />
@@ -86,7 +86,7 @@ export function Story() {
         <motion.img src={art("mono")} alt="" drag dragConstraints={stage} dragElastic={0.2} whileDrag={{ scale: 1.15 }}
           onClick={(e) => burst(e.clientX, e.clientY, 40)}
           initial={{ scale: 0, rotate: -30 }} whileInView={{ scale: 1, rotate: -8 }} viewport={{ once: true }} transition={{ delay: 0.5, type: "spring" }}
-          className="absolute top-[30%] right-[6%] w-24 cursor-grab touch-none rounded-full bg-ivory p-2 shadow-xl sm:top-[66%] sm:left-[44%] sm:w-28" draggable={false} />
+          className="absolute top-[30%] right-[6%] w-24 cursor-grab touch-none rounded-full bg-cream p-2 shadow-xl sm:top-[66%] sm:left-[44%] sm:w-28" draggable={false} />
         <motion.div drag dragConstraints={stage} dragElastic={0.2} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.7, type: "spring" }}
           className="absolute bottom-[2%] left-[6%] cursor-grab touch-none text-6xl select-none sm:bottom-[8%] sm:left-[6%]" aria-hidden>🌼</motion.div>
         <motion.div drag dragConstraints={stage} dragElastic={0.2} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.85, type: "spring" }}
