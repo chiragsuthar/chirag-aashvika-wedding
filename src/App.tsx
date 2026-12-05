@@ -1,35 +1,46 @@
 import { useCallback, useEffect, useState } from "react";
-import { AnimatePresence } from "motion/react";
 import Lenis from "lenis";
-import { Cursor, Gate, Header } from "./components/Chrome";
-import { Hero, Letter, Marquee } from "./components/Intro";
-import { Events, Venue } from "./components/Plan";
-import { FunCorner } from "./components/Fun";
-import { Family, Footer, Kids, Rsvp } from "./components/People";
-import { BaraatButton, Preloader } from "./components/Magic";
-import { ShoeBadge, ThemePicker } from "./components/Extras";
-import { Story } from "./components/Photos";
-import { Booth } from "./components/Booth";
-import { MusicToggle, NightLights } from "./components/Party";
 import { useI18n } from "./i18n";
-import { WEDDING_UTC } from "./content";
+import { WEDDING_UTC } from "./data";
+import { Intro } from "./film/Intro";
+import { Topbar } from "./film/Topbar";
+import { Poster } from "./film/Poster";
+import { Invitation } from "./film/Invitation";
+import { Trailer } from "./film/Trailer";
+import { Cast } from "./film/Cast";
+import { Shows, Theatre } from "./film/Shows";
+import { Intermission } from "./film/Intermission";
+import { PosterMaker } from "./film/PosterMaker";
+import { BoxOffice } from "./film/BoxOffice";
+import { Credits, Footer } from "./film/Credits";
+import { Floating } from "./film/Floating";
 
-function wasOpened() {
-  try { return sessionStorage.getItem("ca-open") === "1"; } catch { return false; }
+function seenIntro() {
+  try { return sessionStorage.getItem("sv-intro") === "1"; } catch { return false; }
 }
 
 export default function App() {
-  const [open, setOpen] = useState(wasOpened);
-  const [loading, setLoading] = useState(true);
-  const doneLoading = useCallback(() => setLoading(false), []);
+  const [open, setOpen] = useState(seenIntro);
   const { t, d, lang } = useI18n();
 
-  // Browser-tab jokes: days to go, and a nudge when the guest switches tabs
+  // smooth scrolling (skipped for reduced motion)
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -76 } });
+    let id = 0;
+    const raf = (time: number) => { lenis.raf(time); id = requestAnimationFrame(raf); };
+    id = requestAnimationFrame(raf);
+    return () => { cancelAnimationFrame(id); lenis.destroy(); };
+  }, []);
+
+  useEffect(() => { document.body.style.overflow = open ? "" : "hidden"; }, [open]);
+
+  // browser-tab jokes
   useEffect(() => {
     const set = () => {
       if (document.hidden) { document.title = t("tabAway"); return; }
       const days = Math.ceil((WEDDING_UTC - Date.now()) / 86400000);
-      document.title = days > 0 ? t("tabDays").replace("{n}", d(days)) : "Chirag ♥ Aashvika";
+      document.title = days > 0 ? t("tabDays").replace("{n}", d(days)) : "Shubh Vivah · Chirag ♥ Aashvika";
     };
     set();
     document.addEventListener("visibilitychange", set);
@@ -37,54 +48,29 @@ export default function App() {
     return () => { document.removeEventListener("visibilitychange", set); clearInterval(iv); };
   }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Buttery smooth scrolling (skipped for reduced motion)
-  useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.1, anchors: { offset: -80 } });
-    let id = 0;
-    const raf = (t: number) => { lenis.raf(t); id = requestAnimationFrame(raf); };
-    id = requestAnimationFrame(raf);
-    return () => { cancelAnimationFrame(id); lenis.destroy(); };
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = open && !loading ? "" : "hidden";
-  }, [open, loading]);
-
-  const onOpen = () => {
-    try { sessionStorage.setItem("ca-open", "1"); } catch { /* ignore */ }
+  const done = useCallback(() => {
+    try { sessionStorage.setItem("sv-intro", "1"); } catch { /* ignore */ }
     setOpen(true);
-  };
+  }, []);
 
   return (
     <>
-      <AnimatePresence>{loading && <Preloader key="pre" onDone={doneLoading} />}</AnimatePresence>
-      {!open && <Gate onOpen={onOpen} />}
-      <Header />
+      {!open && <Intro onDone={done} />}
+      <Topbar />
       <main>
-        <Hero />
-        <Marquee />
-        <Letter />
-        <Story />
-        <Events />
-        <FunCorner />
-        <Booth />
-        <Venue />
-        <Kids />
-        <NightLights />
-        <Family />
-        <Rsvp />
+        <Poster />
+        <Invitation />
+        <Trailer />
+        <Cast />
+        <Shows />
+        <Theatre />
+        <Intermission />
+        <PosterMaker />
+        <BoxOffice />
+        <Credits />
       </main>
       <Footer />
-      <Cursor />
-      {open && <BaraatButton />}
-      {open && (
-        <div className="fixed bottom-[calc(16px+env(safe-area-inset-bottom))] left-[max(16px,env(safe-area-inset-left))] z-[75] flex flex-col-reverse items-start gap-3">
-          <ThemePicker />
-          <MusicToggle />
-          <ShoeBadge />
-        </div>
-      )}
+      {open && <Floating />}
     </>
   );
 }

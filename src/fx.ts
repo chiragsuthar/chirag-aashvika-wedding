@@ -68,14 +68,14 @@ function ctx() {
   return ac;
 }
 /** low = bass side (dagga), high = treble side (tilli) */
-export function dhol(kind: "low" | "high") {
-  const a = ctx(), t = a.currentTime;
+export function dhol(kind: "low" | "high", when?: number, vol = 1) {
+  const a = ctx(), t = when ?? a.currentTime;
   const o = a.createOscillator(), g = a.createGain();
   o.type = "sine";
   const f0 = kind === "low" ? 120 : 330;
   o.frequency.setValueAtTime(f0, t);
   o.frequency.exponentialRampToValueAtTime(kind === "low" ? 48 : 180, t + (kind === "low" ? 0.35 : 0.12));
-  g.gain.setValueAtTime(kind === "low" ? 1 : 0.6, t);
+  g.gain.setValueAtTime((kind === "low" ? 1 : 0.6) * vol, t);
   g.gain.exponentialRampToValueAtTime(0.001, t + (kind === "low" ? 0.5 : 0.18));
   o.connect(g).connect(a.destination);
   o.start(t); o.stop(t + 0.55);
@@ -85,7 +85,7 @@ export function dhol(kind: "low" | "high") {
   for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 3;
   const n = a.createBufferSource(), ng = a.createGain(), hp = a.createBiquadFilter();
   hp.type = "highpass"; hp.frequency.value = kind === "low" ? 800 : 2500;
-  ng.gain.value = kind === "low" ? 0.25 : 0.5;
+  ng.gain.value = (kind === "low" ? 0.25 : 0.5) * vol;
   n.buffer = buf; n.connect(hp).connect(ng).connect(a.destination); n.start(t);
 }
 
@@ -99,6 +99,8 @@ export function pop() {
 }
 
 export function vibrate(ms = 12) {
+  const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+  if (ua && !ua.hasBeenActive) return;
   try { navigator.vibrate?.(ms); } catch { /* not supported */ }
 }
 
@@ -139,4 +141,51 @@ export function shutter() {
   const n = a.createBufferSource(), hp = a.createBiquadFilter(), g = a.createGain();
   hp.type = "highpass"; hp.frequency.value = 1800; g.gain.value = 0.5;
   n.buffer = buf; n.connect(hp).connect(g).connect(a.destination); n.start(t);
+}
+
+function noise(a: AudioContext, secs: number, curve = 3) {
+  const buf = a.createBuffer(1, Math.floor(a.sampleRate * secs), a.sampleRate), ch = buf.getChannelData(0);
+  for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** curve;
+  return buf;
+}
+
+/** Clapboard snap. */
+export function clap() {
+  const a = ctx(), t = a.currentTime;
+  const n = a.createBufferSource(), bp = a.createBiquadFilter(), g = a.createGain();
+  bp.type = "bandpass"; bp.frequency.value = 1800; bp.Q.value = 0.8; g.gain.value = 1.2;
+  n.buffer = noise(a, 0.12, 6); n.connect(bp).connect(g).connect(a.destination); n.start(t);
+  const o = a.createOscillator(), og = a.createGain();
+  o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(60, t + 0.12);
+  og.gain.setValueAtTime(0.6, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.15);
+  o.connect(og).connect(a.destination); o.start(t); o.stop(t + 0.16);
+}
+
+/** Classic film-leader countdown beep. */
+export function beep(freq = 1000, dur = 0.12) {
+  const a = ctx(), t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+  o.type = "sine"; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.01);
+  g.gain.setValueAtTime(0.25, t + dur - 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+
+/** Filmy "dhishoom" punch: low thump plus a whoosh. */
+export function dhishoom() {
+  const a = ctx(), t = a.currentTime;
+  const o = a.createOscillator(), g = a.createGain();
+  o.type = "sine"; o.frequency.setValueAtTime(170, t); o.frequency.exponentialRampToValueAtTime(38, t + 0.4);
+  g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.46);
+  const n = a.createBufferSource(), lp = a.createBiquadFilter(), ng = a.createGain();
+  lp.type = "lowpass"; lp.frequency.setValueAtTime(4000, t); lp.frequency.exponentialRampToValueAtTime(300, t + 0.35);
+  ng.gain.value = 0.35; n.buffer = noise(a, 0.4, 2); n.connect(lp).connect(ng).connect(a.destination); n.start(t);
+}
+
+/** Dandiya stick click, schedulable. */
+export function tik(when?: number, vol = 0.4) {
+  const a = ctx(), t = when ?? a.currentTime;
+  const n = a.createBufferSource(), hp = a.createBiquadFilter(), g = a.createGain();
+  hp.type = "highpass"; hp.frequency.value = 3000; g.gain.value = vol;
+  n.buffer = noise(a, 0.04, 8); n.connect(hp).connect(g).connect(a.destination); n.start(t);
 }

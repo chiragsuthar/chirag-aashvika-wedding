@@ -1,11 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { IX, T, toDigits, type Lang, type TKey, type Tri } from "./content";
+import { IX, T, toDigits, type Lang, type Tri } from "./data";
+import { C } from "./copy";
+
+const DICT = { ...T, ...C };
+export type Key = keyof typeof DICT;
 
 type Ctx = {
   lang: Lang;
   setLang: (l: Lang) => void;
-  t: (k: TKey) => string;
+  t: (k: Key) => string;
   p: (tri: Tri) => string;
   d: (v: string | number) => string;
 };
@@ -38,7 +42,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const value: Ctx = {
     lang,
     setLang,
-    t: (k) => T[k][IX[lang]],
+    t: (k) => DICT[k][IX[lang]],
     p: (tri) => tri[IX[lang]],
     d: (v) => toDigits(v, lang),
   };

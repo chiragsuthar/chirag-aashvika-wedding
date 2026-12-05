@@ -1,19 +1,19 @@
 // Canvas helpers shared by the photo booth and the boarding pass.
-import type { Lang } from "./content";
+import type { Lang } from "./data";
 
 export const DISPLAY: Record<Lang, string> = {
-  gu: '"Shrikhand", "Baloo Bhai 2", sans-serif',
-  hi: '"Rozha One", "Baloo 2", serif',
-  en: '"Fraunces", Georgia, serif',
+  gu: '"Kumar One", "Mukta Vaani", sans-serif',
+  hi: '"Yatra One", "Mukta", sans-serif',
+  en: '"Bungee", "Outfit", sans-serif',
 };
 export const BODY: Record<Lang, string> = {
-  gu: '"Hind Vadodara", "Hind", sans-serif',
-  hi: '"Hind", sans-serif',
-  en: '"Manrope", system-ui, sans-serif',
+  gu: '"Mukta Vaani", sans-serif',
+  hi: '"Mukta", sans-serif',
+  en: '"Outfit", system-ui, sans-serif',
 };
 export const EMOJI_FONT = '"Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
 
-export const displayFont = (l: Lang, px: number) => `${l === "en" ? "italic 600" : "400"} ${px}px ${DISPLAY[l]}`;
+export const displayFont = (l: Lang, px: number) => `400 ${px}px ${DISPLAY[l]}`;
 export const bodyFont = (l: Lang, px: number, weight = 600) => `${weight} ${px}px ${BODY[l]}`;
 
 /** Make sure the web fonts are ready before drawing text on a canvas. */
